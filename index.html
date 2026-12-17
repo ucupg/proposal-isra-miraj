@@ -34,7 +34,6 @@
             line-height: 1.65;
             padding-bottom: 42px;
         }
-        /* Hero Header */
         .hero {
             background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
             color: var(--white);
@@ -70,7 +69,6 @@
             color: #d1fae5;
             margin-bottom: 18px;
         }
-        /* Real-time Countdown */
         .countdown-box {
             background: rgba(8, 34, 26, 0.55);
             border: 1px solid rgba(253, 230, 138, 0.35);
@@ -118,7 +116,6 @@
             color: #fde68a;
             padding: 6px 0;
         }
-        /* Summary Grid */
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -146,7 +143,6 @@
             margin-top: 2px;
             line-height: 1.35;
         }
-        /* Sticky Nav */
         .sticky-nav {
             position: sticky;
             top: 0;
@@ -179,7 +175,6 @@
             background: var(--gold);
             color: var(--white);
         }
-        /* Main Container */
         .container {
             max-width: 720px;
             margin: 18px auto 0;
@@ -194,7 +189,6 @@
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             scroll-margin-top: 66px;
         }
-        /* Top PDF Card */
         .top-pdf-card {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
@@ -244,7 +238,125 @@
             font-size: 0.83rem;
             color: #475569;
         }
-        /* Appeal Letter Box */
+        /* Live Donor Progress & Ticker */
+        .progress-panel {
+            background: var(--emerald-light);
+            border: 1px solid #b7e4d3;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .progress-collected {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+        }
+        .progress-target {
+            font-size: 0.84rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #d1fae5;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--emerald-dark);
+            font-weight: 700;
+        }
+        .ticker-wrap {
+            overflow: hidden;
+            background: #fffdf7;
+            border: 1px solid #e7c86e;
+            border-radius: 12px;
+            padding: 10px 0;
+            margin-bottom: 14px;
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            gap: 10px;
+            padding-left: 10px;
+            animation: scrollTicker 28s linear infinite;
+        }
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        .donor-chip {
+            background: var(--gold-soft);
+            border: 1px solid #e7c86e;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.84rem;
+            color: #292524;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .donor-chip strong {
+            color: var(--emerald-dark);
+        }
+        .donor-chip span {
+            color: #92400e;
+            font-weight: 700;
+        }
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .donor-list-toggle {
+            background: transparent;
+            border: 1px solid var(--emerald);
+            color: var(--emerald-dark);
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .donor-full-list {
+            display: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            background: #fafafa;
+            margin-bottom: 14px;
+            max-height: 220px;
+            overflow-y: auto;
+            font-size: 0.88rem;
+        }
+        .donor-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .donor-row:last-child {
+            border-bottom: none;
+        }
         .appeal-box {
             background: linear-gradient(180deg, #fffdf7 0%, #fdf6e3 100%);
             border: 1.5px solid #e7c86e;
@@ -329,7 +441,6 @@
         .clean-list li {
             margin-bottom: 6px;
         }
-        /* Tables */
         .table-wrap {
             overflow-x: auto;
             border: 1px solid var(--border);
@@ -383,7 +494,6 @@
             font-weight: 600;
             text-align: center;
         }
-        /* Donation Section */
         .donasi-card {
             background: var(--gold-soft);
             border: 1.5px solid #e7c86e;
@@ -507,6 +617,7 @@
     <nav class="sticky-nav">
         <div class="nav-inner">
             <a href="#permohonan" class="nav-link">Permohonan</a>
+            <a href="#donatur-live" class="nav-link">Donatur</a>
             <a href="#info" class="nav-link">Proposal</a>
             <a href="#panitia" class="nav-link">Panitia</a>
             <a href="#rab" class="nav-link">Anggaran</a>
@@ -546,6 +657,37 @@
                 </p>
             </div>
             <a href="#donasi" class="btn btn-wa-1">💰 Salurkan &amp; Konfirmasi Donasi Sekarang</a>
+        </section>
+
+        <!-- Progres Donasi & Daftar Donatur Otomatis -->
+        <section id="donatur-live" class="section">
+            <h2 class="section-title"><span class="section-num">♥</span> Kabar Donasi &amp; Daftar Donatur</h2>
+            <p>
+                Jazakumullah khairan katsiran kepada para muhsinin yang telah menitipkan rezekinya. Semoga Allah SWT membalas dengan keberkahan rezeki dan kesehatan.
+            </p>
+
+            <div class="progress-panel">
+                <div class="progress-top">
+                    <div class="progress-collected" id="totalCollectedText">Rp0</div>
+                    <div class="progress-target">Target: Rp12.100.000</div>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <div class="progress-meta">
+                    <span id="progressPercentText">0% tercapai</span>
+                    <span id="donorCountText">0 donatur tercatat</span>
+                </div>
+            </div>
+
+            <div class="ticker-wrap" title="Sentuh atau arahkan kursor untuk menjeda">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+
+            <button type="button" class="donor-list-toggle" onclick="toggleDonorList()">
+                📋 Lihat Daftar Lengkap Donatur
+            </button>
+            <div class="donor-full-list" id="donorFullList"></div>
         </section>
 
         <!-- 1. Latar Belakang & Tujuan -->
@@ -730,7 +872,7 @@
         <section id="donasi" class="section">
             <h2 class="section-title"><span class="section-num">4</span> Penyaluran Donasi &amp; Konfirmasi</h2>
             <p>
-                Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp. Semoga setiap bantuan menjadi amal jariah dan dibalas berlipat ganda oleh Allah SWT. Jazakumullah khairan katsiran.
+                Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp. Setelah transfer, silakan klik tombol konfirmasi agar tercatat oleh bendahara.
             </p>
 
             <div class="donasi-card">
@@ -777,7 +919,7 @@
     </footer>
 
     <script>
-        // Hitung mundur real-time ke Jumat, 1 Januari 2027 pukul 19:30 WIB (+07:00)
+        // 1. Hitung mundur real-time ke Jumat, 1 Januari 2027 pukul 19:30 WIB (+07:00)
         const targetTime = new Date("2027-01-01T19:30:00+07:00").getTime();
 
         function updateCountdown() {
@@ -805,6 +947,118 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
+        // 2. Data Donasi Otomatis dari Google Sheets (Publish to web -> CSV)
+        // Ganti URL di bawah dengan link CSV hasil "Publish to web" dari Google Sheets Anda
+        const SHEET_CSV_URL = "";
+        const TARGET_BUDGET = 12100000;
+
+        // Data contoh awal sebelum Google Sheets dihubungkan
+        const SAMPLE_DONORS = [
+            { name: "Hamba Allah", amount: 500000, note: "Transfer BCA" },
+            { name: "Bapak Dedi & Keluarga", amount: 300000, note: "Titipan Panitia" },
+            { name: "Ibu Hj. Neneng", amount: 250000, note: "Transfer BCA" },
+            { name: "Kang Asep", amount: 150000, note: "Sie Danus" }
+        ];
+
+        function formatRupiah(num) {
+            return "Rp" + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = "";
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === "," && !inQuotes) {
+                    result.push(current.trim());
+                    current = "";
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        function renderDonors(donors) {
+            const validDonors = donors.filter(d => d.name && d.amount > 0);
+            const total = validDonors.reduce((sum, d) => sum + d.amount, 0);
+            const pct = Math.min(100, Math.round((total / TARGET_BUDGET) * 100));
+
+            document.getElementById("totalCollectedText").innerText = formatRupiah(total);
+            document.getElementById("progressBarFill").style.width = pct + "%";
+            document.getElementById("progressPercentText").innerText = pct + "% dari target tercapai";
+            document.getElementById("donorCountText").innerText = validDonors.length + " donatur tercatat";
+
+            const track = document.getElementById("tickerTrack");
+            const fullList = document.getElementById("donorFullList");
+
+            if (validDonors.length === 0) {
+                track.innerHTML = `<div class="donor-chip">Belum ada data donatur yang dipublikasikan.</div>`;
+                fullList.innerHTML = `<div class="donor-row"><span>Belum ada donatur tercatat.</span></div>`;
+                return;
+            }
+
+            const chipsHtml = validDonors.map(d =>
+                `<div class="donor-chip"><strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`
+            ).join("");
+
+            // Gandakan isi pita agar berjalan mulus tanpa putus
+            track.innerHTML = chipsHtml + chipsHtml;
+
+            fullList.innerHTML = validDonors.map(d =>
+                `<div class="donor-row">
+                    <span><strong>${escapeHtml(d.name)}</strong>${d.note ? " <small style='color:#64748b'>(" + escapeHtml(d.note) + ")</small>" : ""}</span>
+                    <strong>${formatRupiah(d.amount)}</strong>
+                </div>`
+            ).join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function toggleDonorList() {
+            const el = document.getElementById("donorFullList");
+            el.style.display = el.style.display === "block" ? "none" : "block";
+        }
+
+        async function loadDonorsFromSheet() {
+            if (!SHEET_CSV_URL) {
+                renderDonors(SAMPLE_DONORS);
+                return;
+            }
+            try {
+                const res = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
+                const text = await res.text();
+                const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+                // Lewati baris header pertama
+                const parsed = lines.slice(1).map(line => {
+                    const cols = parseCSVLine(line);
+                    const name = cols[0] || "";
+                    const cleanNum = String(cols[1] || "0").replace(/[^0-9]/g, "");
+                    const amount = Number(cleanNum || 0);
+                    const note = cols[2] || "";
+                    const showFlag = (cols[3] || "YA").toUpperCase();
+                    return { name, amount, note, show: showFlag !== "TIDAK" && showFlag !== "NO" };
+                }).filter(item => item.show && item.name && item.amount > 0);
+
+                renderDonors(parsed);
+            } catch (e) {
+                renderDonors(SAMPLE_DONORS);
+            }
+        }
+
+        loadDonorsFromSheet();
+
+        // 3. Salin Nomor Rekening
         function copyRek() {
             const rek = document.getElementById("rekNumber").innerText;
             navigator.clipboard.writeText(rek).then(() => {
