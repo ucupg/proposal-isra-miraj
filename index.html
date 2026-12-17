@@ -153,7 +153,7 @@
             <p><strong>Kebutuhan Anggaran:</strong> Rp12.100.000 (detail lengkap ada di file proposal)</p>
         </div>
 
-        <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" target="_blank" class="btn btn-pdf">
+        <a href="https://drive.google.com/file/d/1Eqy63ZlaDY0KndvKGP2-QcgVE-rrsnTU/view?usp=sharing" target="_blank" class="btn btn-pdf">
             📄 Buka Proposal Lengkap (PDF)
         </a>
 
@@ -178,7 +178,7 @@
 
         <div class="note-bawah">
             Panitia Isra Mi'raj 1448 H • Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya<br>
-            Jika PDF tidak terbuka otomatis di HP, tekan <strong>Unduh File Proposal</strong> lalu buka dari folder Unduhan/Download.
+            Buka Proposal menampilkan pratinjau online; Unduh File Proposal menyimpan salinan PDF ke perangkat.
         </div>
     </div>
 
@@ -188,4 +188,12 @@
             navigator.clipboard.writeText(rek).then(() => {
                 const btn = document.querySelector(".btn-copy");
                 const original = btn.innerText;
-                btn
+                btn.innerText = "✅ Nomor Rekening Tersalin!";
+                setTimeout(() => {
+                    btn.innerText = original;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
