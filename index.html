@@ -37,7 +37,7 @@
         .hero {
             background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
             color: var(--white);
-            padding: 34px 20px 28px;
+            padding: 32px 20px 26px;
             text-align: center;
             border-bottom: 5px solid var(--gold);
         }
@@ -59,30 +59,30 @@
             margin-bottom: 10px;
         }
         .hero h1 {
-            font-size: 1.62rem;
+            font-size: 1.56rem;
             line-height: 1.28;
             font-weight: 800;
             margin-bottom: 6px;
         }
         .hero-sub {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #d1fae5;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .countdown-box {
             background: rgba(8, 34, 26, 0.55);
             border: 1px solid rgba(253, 230, 138, 0.35);
             border-radius: 14px;
-            padding: 14px 12px;
-            margin-bottom: 16px;
+            padding: 13px 12px;
+            margin-bottom: 14px;
         }
         .countdown-label {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 1.1px;
             color: #fde68a;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
         .countdown-grid {
             display: grid;
@@ -92,11 +92,11 @@
         .cd-item {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            padding: 9px 6px;
+            padding: 8px 6px;
         }
         .cd-num {
             display: block;
-            font-size: 1.35rem;
+            font-size: 1.28rem;
             font-weight: 800;
             color: var(--white);
             line-height: 1.15;
@@ -104,7 +104,7 @@
         }
         .cd-unit {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: #a7f3d0;
             margin-top: 2px;
             text-transform: uppercase;
@@ -126,7 +126,7 @@
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
-            padding: 11px 12px;
+            padding: 10px 12px;
         }
         .summary-item span {
             display: block;
@@ -138,7 +138,7 @@
         }
         .summary-item strong {
             display: block;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: var(--white);
             margin-top: 2px;
             line-height: 1.35;
@@ -180,6 +180,270 @@
             margin: 18px auto 0;
             padding: 0 16px;
         }
+
+        /* Kartu Donasi Utama di Paling Atas Konten */
+        .spotlight-donatur {
+            background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%);
+            border: 2px solid var(--emerald);
+            border-top: 6px solid var(--gold);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(11, 59, 44, 0.08);
+            scroll-margin-top: 66px;
+        }
+        .spotlight-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .spotlight-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #e7c86e;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+        .spotlight-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 4px;
+        }
+        .spotlight-sub {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+        .big-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--white);
+            border: 1px solid #cce7dc;
+            border-radius: 14px;
+            padding: 13px 12px;
+            text-align: center;
+        }
+        .stat-box.featured {
+            background: var(--emerald-dark);
+            border-color: var(--emerald-dark);
+            color: var(--white);
+        }
+        .stat-box span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .stat-box.featured span {
+            color: #fde68a;
+        }
+        .stat-box strong {
+            display: block;
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: var(--emerald-dark);
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-box.featured strong {
+            font-size: 1.45rem;
+            color: var(--white);
+        }
+        .progress-panel {
+            background: var(--emerald-light);
+            border: 1px solid #b7e4d3;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .progress-collected {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+        }
+        .progress-target {
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #cfece0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--emerald-dark);
+            font-weight: 700;
+        }
+        .big-donor-board {
+            background: #fffdf7;
+            border: 1.5px solid #e7c86e;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .board-heading {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #78350f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .big-donor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .big-donor-card {
+            background: var(--white);
+            border: 1px solid #f0d78c;
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 11px 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .big-donor-name {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #1f2937;
+            line-height: 1.25;
+        }
+        .big-donor-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .big-donor-amount {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: var(--emerald-dark);
+            background: var(--emerald-light);
+            padding: 5px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .ticker-wrap {
+            overflow: hidden;
+            background: #fffdf7;
+            border: 1px solid #e7c86e;
+            border-radius: 12px;
+            padding: 10px 0;
+            margin-bottom: 14px;
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            gap: 10px;
+            padding-left: 10px;
+            animation: scrollTicker 28s linear infinite;
+        }
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        .donor-chip {
+            background: var(--gold-soft);
+            border: 1px solid #e7c86e;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.86rem;
+            color: #292524;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .donor-chip strong {
+            color: var(--emerald-dark);
+        }
+        .donor-chip span {
+            color: #92400e;
+            font-weight: 800;
+        }
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .spotlight-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .donor-list-toggle {
+            background: transparent;
+            border: 1.5px solid var(--emerald);
+            color: var(--emerald-dark);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .donor-full-list {
+            display: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            background: #fafafa;
+            margin-bottom: 12px;
+            max-height: 240px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+        .donor-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .donor-row:last-child {
+            border-bottom: none;
+        }
+
         .section {
             background: var(--white);
             border-radius: 16px;
@@ -226,8 +490,9 @@
         }
         .btn-drive { background: var(--emerald-dark); }
         .btn-dl { background: var(--gold); }
-        .btn-wa-1 { background: var(--wa); margin-top: 10px; }
+        .btn-wa-1 { background: var(--wa); }
         .btn-wa-2 { background: var(--wa-dark); margin-top: 10px; }
+        .btn-gold-cta { background: var(--gold); }
         .info-aman {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -237,124 +502,6 @@
             margin-top: 10px;
             font-size: 0.83rem;
             color: #475569;
-        }
-        .progress-panel {
-            background: var(--emerald-light);
-            border: 1px solid #b7e4d3;
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 14px;
-        }
-        .progress-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        .progress-collected {
-            font-size: 1.22rem;
-            font-weight: 800;
-            color: var(--emerald-dark);
-        }
-        .progress-target {
-            font-size: 0.84rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-        .progress-bar-bg {
-            width: 100%;
-            height: 12px;
-            background: #d1fae5;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 6px;
-        }
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
-            border-radius: 999px;
-            transition: width 0.5s ease;
-        }
-        .progress-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.82rem;
-            color: var(--emerald-dark);
-            font-weight: 700;
-        }
-        .ticker-wrap {
-            overflow: hidden;
-            background: #fffdf7;
-            border: 1px solid #e7c86e;
-            border-radius: 12px;
-            padding: 10px 0;
-            margin-bottom: 14px;
-        }
-        .ticker-track {
-            display: flex;
-            width: max-content;
-            gap: 10px;
-            padding-left: 10px;
-            animation: scrollTicker 28s linear infinite;
-        }
-        .ticker-wrap:hover .ticker-track {
-            animation-play-state: paused;
-        }
-        .donor-chip {
-            background: var(--gold-soft);
-            border: 1px solid #e7c86e;
-            border-radius: 999px;
-            padding: 6px 14px;
-            font-size: 0.84rem;
-            color: #292524;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .donor-chip strong {
-            color: var(--emerald-dark);
-        }
-        .donor-chip span {
-            color: #92400e;
-            font-weight: 700;
-        }
-        @keyframes scrollTicker {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .donor-list-toggle {
-            background: transparent;
-            border: 1px solid var(--emerald);
-            color: var(--emerald-dark);
-            border-radius: 9px;
-            padding: 7px 12px;
-            font-size: 0.83rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
-        .donor-full-list {
-            display: none;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px;
-            background: #fafafa;
-            margin-bottom: 14px;
-            max-height: 220px;
-            overflow-y: auto;
-            font-size: 0.88rem;
-        }
-        .donor-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 6px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        .donor-row:last-child {
-            border-bottom: none;
         }
         .appeal-box {
             background: linear-gradient(180deg, #fffdf7 0%, #fdf6e3 100%);
@@ -560,19 +707,22 @@
             padding: 16px 12px 0;
         }
         @media (max-width: 600px) {
-            .summary-grid, .pengesahan, .pdf-btn-row {
+            .summary-grid, .pengesahan, .pdf-btn-row, .big-stats-grid, .big-donor-grid, .spotlight-actions {
                 grid-template-columns: 1fr;
             }
             .countdown-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
             .hero h1 {
-                font-size: 1.4rem;
+                font-size: 1.38rem;
+            }
+            .spotlight-title {
+                font-size: 1.16rem;
             }
             .nav-inner {
                 justify-content: flex-start;
             }
-            .section, .top-pdf-card {
+            .section, .top-pdf-card, .spotlight-donatur {
                 padding: 18px 16px;
             }
         }
@@ -606,7 +756,7 @@
                     <strong>19.30 WIB • Halaman Masjid</strong>
                 </div>
                 <div class="summary-item">
-                    <span>Kebutuhan Anggaran</span>
+                    <span>Target Anggaran</span>
                     <strong>Rp12.100.000</strong>
                 </div>
             </div>
@@ -615,16 +765,81 @@
 
     <nav class="sticky-nav">
         <div class="nav-inner">
+            <a href="#donatur-live" class="nav-link donasi-nav">🔥 Donatur &amp; Progres</a>
             <a href="#permohonan" class="nav-link">Permohonan</a>
-            <a href="#donatur-live" class="nav-link">Donatur</a>
             <a href="#info" class="nav-link">Proposal</a>
             <a href="#panitia" class="nav-link">Panitia</a>
             <a href="#rab" class="nav-link">Anggaran</a>
-            <a href="#donasi" class="nav-link donasi-nav">💰 Donasi &amp; WA</a>
+            <a href="#donasi" class="nav-link">Rekening &amp; WA</a>
         </div>
     </nav>
 
     <main class="container">
+
+        <!-- PALING ATAS: TAMPILAN BESAR DONASI MASUK -->
+        <section id="donatur-live" class="spotlight-donatur" aria-label="Daftar Donatur Terkini">
+            <div class="spotlight-header">
+                <span class="spotlight-tag">🔥 Update Donasi Terkini</span>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--emerald);">Mari Berlomba dalam Kebaikan</span>
+            </div>
+            <h2 class="spotlight-title">Sudah Masuk &amp; Tercatat di Panitia</h2>
+            <p class="spotlight-sub">
+                Terima kasih kepada para muhsinin yang telah mendahului beramal jariyah. Yuk, ikut menyusul agar target syiar Isra Mi'raj 1448 H segera tercapai!
+            </p>
+
+            <div class="big-stats-grid">
+                <div class="stat-box featured">
+                    <span>Total Donasi Masuk</span>
+                    <strong id="totalCollectedText">Rp0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Sisa Target</span>
+                    <strong id="remainingTargetText">Rp12.100.000</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Jumlah Donatur</span>
+                    <strong id="donorCountBigText">0 Orang</strong>
+                </div>
+            </div>
+
+            <div class="progress-panel">
+                <div class="progress-top">
+                    <div class="progress-collected" id="progressPercentText">0% tercapai</div>
+                    <div class="progress-target">Target: Rp12.100.000</div>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <div class="progress-meta">
+                    <span id="donorCountText">0 donatur tercatat</span>
+                    <span>Update otomatis dari sheet</span>
+                </div>
+            </div>
+
+            <div class="big-donor-board">
+                <div class="board-heading">
+                    <span>🏆 Daftar Donatur yang Sudah Berdonasi</span>
+                    <span style="font-size:0.75rem; font-weight:700; color:#92400e;">Tampil Besar</span>
+                </div>
+                <div class="big-donor-grid" id="bigDonorGrid"></div>
+            </div>
+
+            <div class="ticker-wrap" title="Sentuh atau arahkan kursor untuk menjeda">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+
+            <button type="button" class="donor-list-toggle" onclick="toggleDonorList()">
+                📋 Lihat Rincian Lengkap Semua Donatur
+            </button>
+            <div class="donor-full-list" id="donorFullList"></div>
+
+            <div class="spotlight-actions">
+                <a href="#donasi" class="btn btn-gold-cta">💰 Ikut Donasi Sekarang</a>
+                <a href="https://wa.me/6285774564164?text=Assalamu%27alaikum%20Pak%20Ajat%20%28Bendahara%29%2C%0A%0ASaya%20ingin%20mengonfirmasi%20donasi%20untuk%20kegiatan%20%2APeringatan%20Isra%20Mi%27raj%201448%20H%20Masjid%20Jami%27%20Al-Falah%2A%3A%0A%E2%80%A2%20Nama%20Donatur%3A%20%0A%E2%80%A2%20Nominal%3A%20Rp%20%0A%E2%80%A2%20Tanggal%20Transfer%3A%20%0A%E2%80%A2%20Bukti%20Transfer%3A%20%28terlampir%29%0A%0ATerima%20kasih%2C%20semoga%20berkah.%20Wassalamu%27alaikum." target="_blank" class="btn btn-wa-1">
+                    💬 Konfirmasi via WhatsApp
+                </a>
+            </div>
+        </section>
 
         <div class="top-pdf-card">
             <div class="top-pdf-title">Dokumen Proposal &amp; Rincian Anggaran Resmi</div>
@@ -654,36 +869,6 @@
                 </p>
             </div>
             <a href="#donasi" class="btn btn-wa-1">💰 Salurkan &amp; Konfirmasi Donasi Sekarang</a>
-        </section>
-
-        <section id="donatur-live" class="section">
-            <h2 class="section-title"><span class="section-num">♥</span> Kabar Donasi &amp; Daftar Donatur</h2>
-            <p>
-                Jazakumullah khairan katsiran kepada para muhsinin yang telah menitipkan rezekinya. Semoga Allah SWT membalas dengan keberkahan rezeki dan kesehatan.
-            </p>
-
-            <div class="progress-panel">
-                <div class="progress-top">
-                    <div class="progress-collected" id="totalCollectedText">Rp0</div>
-                    <div class="progress-target">Target: Rp12.100.000</div>
-                </div>
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" id="progressBarFill"></div>
-                </div>
-                <div class="progress-meta">
-                    <span id="progressPercentText">0% tercapai</span>
-                    <span id="donorCountText">0 donatur tercatat</span>
-                </div>
-            </div>
-
-            <div class="ticker-wrap" title="Sentuh atau arahkan kursor untuk menjeda">
-                <div class="ticker-track" id="tickerTrack"></div>
-            </div>
-
-            <button type="button" class="donor-list-toggle" onclick="toggleDonorList()">
-                📋 Lihat Daftar Lengkap Donatur
-            </button>
-            <div class="donor-full-list" id="donorFullList"></div>
         </section>
 
         <section id="info" class="section">
@@ -943,8 +1128,8 @@
         const SAMPLE_DONORS = [
             { name: "Hamba Allah", amount: 500000, note: "Transfer BCA" },
             { name: "Bapak Dedi & Keluarga", amount: 300000, note: "Titipan Panitia" },
-            { name: "Ibu Hj. Neneng", amount: 250000, note: "Transfer BCA" },
-            { name: "Kang Asep", amount: 150000, note: "Sie Danus" }
+            { name: "Ibu Hj. Neneng", amount: 250000, note: "Sie Danus" },
+            { name: "Kang Asep", amount: 150000, note: "Transfer BRI" }
         ];
 
         function formatRupiah(num) {
@@ -973,21 +1158,36 @@
         function renderDonors(donors) {
             const validDonors = donors.filter(d => d.name && d.amount > 0);
             const total = validDonors.reduce((sum, d) => sum + d.amount, 0);
+            const remaining = Math.max(0, TARGET_BUDGET - total);
             const pct = Math.min(100, Math.round((total / TARGET_BUDGET) * 100));
 
             document.getElementById("totalCollectedText").innerText = formatRupiah(total);
+            document.getElementById("remainingTargetText").innerText = formatRupiah(remaining);
+            document.getElementById("donorCountBigText").innerText = validDonors.length + " Orang";
             document.getElementById("progressBarFill").style.width = pct + "%";
             document.getElementById("progressPercentText").innerText = pct + "% dari target tercapai";
             document.getElementById("donorCountText").innerText = validDonors.length + " donatur tercatat";
 
+            const bigGrid = document.getElementById("bigDonorGrid");
             const track = document.getElementById("tickerTrack");
             const fullList = document.getElementById("donorFullList");
 
             if (validDonors.length === 0) {
+                bigGrid.innerHTML = `<div class="big-donor-card"><div><div class="big-donor-name">Belum ada donatur tercatat</div><div class="big-donor-note">Jadilah donatur pertama!</div></div></div>`;
                 track.innerHTML = `<div class="donor-chip">Belum ada data donatur yang dipublikasikan.</div>`;
                 fullList.innerHTML = `<div class="donor-row"><span>Belum ada donatur tercatat.</span></div>`;
                 return;
             }
+
+            bigGrid.innerHTML = validDonors.map(d =>
+                `<div class="big-donor-card">
+                    <div>
+                        <div class="big-donor-name">${escapeHtml(d.name)}</div>
+                        ${d.note ? `<div class="big-donor-note">${escapeHtml(d.note)}</div>` : ""}
+                    </div>
+                    <div class="big-donor-amount">${formatRupiah(d.amount)}</div>
+                </div>`
+            ).join("");
 
             const chipsHtml = validDonors.map(d =>
                 `<div class="donor-chip"><strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`
