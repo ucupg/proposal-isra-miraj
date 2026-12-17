@@ -238,7 +238,6 @@
             font-size: 0.83rem;
             color: #475569;
         }
-        /* Live Donor Progress & Ticker */
         .progress-panel {
             background: var(--emerald-light);
             border: 1px solid #b7e4d3;
@@ -627,7 +626,6 @@
 
     <main class="container">
 
-        <!-- Akses PDF di Bagian Atas -->
         <div class="top-pdf-card">
             <div class="top-pdf-title">Dokumen Proposal &amp; Rincian Anggaran Resmi</div>
             <div class="pdf-btn-row">
@@ -643,7 +641,6 @@
             </div>
         </div>
 
-        <!-- Surat Permohonan Donasi -->
         <section id="permohonan" class="section">
             <h2 class="section-title"><span class="section-num">★</span> Surat Permohonan Bantuan Donasi</h2>
             <div class="appeal-box">
@@ -659,7 +656,6 @@
             <a href="#donasi" class="btn btn-wa-1">💰 Salurkan &amp; Konfirmasi Donasi Sekarang</a>
         </section>
 
-        <!-- Progres Donasi & Daftar Donatur Otomatis -->
         <section id="donatur-live" class="section">
             <h2 class="section-title"><span class="section-num">♥</span> Kabar Donasi &amp; Daftar Donatur</h2>
             <p>
@@ -690,7 +686,6 @@
             <div class="donor-full-list" id="donorFullList"></div>
         </section>
 
-        <!-- 1. Latar Belakang & Tujuan -->
         <section id="info" class="section">
             <h2 class="section-title"><span class="section-num">1</span> Latar Belakang &amp; Tujuan</h2>
             <p>
@@ -715,7 +710,6 @@
             </div>
         </section>
 
-        <!-- 2. Susunan Panitia -->
         <section id="panitia" class="section">
             <h2 class="section-title"><span class="section-num">2</span> Susunan Panitia Pelaksana</h2>
             <div class="table-wrap">
@@ -762,7 +756,6 @@
             </div>
         </section>
 
-        <!-- 3. Rencana Anggaran Biaya -->
         <section id="rab" class="section">
             <h2 class="section-title"><span class="section-num">3</span> Rencana Anggaran Biaya (RAB)</h2>
 
@@ -868,7 +861,6 @@
             <div class="terbilang">Terbilang: Dua belas juta seratus ribu rupiah.</div>
         </section>
 
-        <!-- 4. Donasi & Kontak WA -->
         <section id="donasi" class="section">
             <h2 class="section-title"><span class="section-num">4</span> Penyaluran Donasi &amp; Konfirmasi</h2>
             <p>
@@ -891,7 +883,6 @@
             </a>
         </section>
 
-        <!-- 5. Pengesahan -->
         <section class="section">
             <h2 class="section-title"><span class="section-num">5</span> Lembar Pengesahan</h2>
             <p style="text-align: center; font-size: 0.9rem; color: var(--muted);">Sukamanah, 12 Desember 2026</p>
@@ -919,7 +910,6 @@
     </footer>
 
     <script>
-        // 1. Hitung mundur real-time ke Jumat, 1 Januari 2027 pukul 19:30 WIB (+07:00)
         const targetTime = new Date("2027-01-01T19:30:00+07:00").getTime();
 
         function updateCountdown() {
@@ -947,12 +937,9 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // 2. Data Donasi Otomatis dari Google Sheets (Publish to web -> CSV)
-        // Ganti URL di bawah dengan link CSV hasil "Publish to web" dari Google Sheets Anda
-        const SHEET_CSV_URL = "";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNm3aY0LiBBMJhlFJqdOyAYZNnyjae9AUhT4eDrZLK63bS7uJiEi4xMVUoT1JL-YaWjuzKAd4dlm_u/pub?gid=0&single=true&output=csv";
         const TARGET_BUDGET = 12100000;
 
-        // Data contoh awal sebelum Google Sheets dihubungkan
         const SAMPLE_DONORS = [
             { name: "Hamba Allah", amount: 500000, note: "Transfer BCA" },
             { name: "Bapak Dedi & Keluarga", amount: 300000, note: "Titipan Panitia" },
@@ -1006,7 +993,6 @@
                 `<div class="donor-chip"><strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`
             ).join("");
 
-            // Gandakan isi pita agar berjalan mulus tanpa putus
             track.innerHTML = chipsHtml + chipsHtml;
 
             fullList.innerHTML = validDonors.map(d =>
@@ -1039,7 +1025,6 @@
                 const res = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
                 const text = await res.text();
                 const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
-                // Lewati baris header pertama
                 const parsed = lines.slice(1).map(line => {
                     const cols = parseCSVLine(line);
                     const name = cols[0] || "";
@@ -1058,7 +1043,6 @@
 
         loadDonorsFromSheet();
 
-        // 3. Salin Nomor Rekening
         function copyRek() {
             const rek = document.getElementById("rekNumber").innerText;
             navigator.clipboard.writeText(rek).then(() => {
