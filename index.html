@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proposal Isra Mi'raj 1448 H — Masjid Jami' Al-Falah</title>
+    <title>Permohonan Donasi & Proposal Isra Mi'raj 1448 H — Masjid Jami' Al-Falah</title>
     <style>
         :root {
             --emerald-dark: #0b3b2c;
@@ -32,13 +32,13 @@
             background: var(--bg);
             color: var(--text);
             line-height: 1.65;
-            padding-bottom: 40px;
+            padding-bottom: 42px;
         }
         /* Hero Header */
         .hero {
             background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
             color: var(--white);
-            padding: 36px 20px 30px;
+            padding: 34px 20px 28px;
             text-align: center;
             border-bottom: 5px solid var(--gold);
         }
@@ -48,45 +48,92 @@
         }
         .badge {
             display: inline-block;
-            background: rgba(197, 155, 39, 0.2);
-            border: 1px solid rgba(253, 230, 138, 0.45);
+            background: rgba(197, 155, 39, 0.22);
+            border: 1px solid rgba(253, 230, 138, 0.5);
             color: #fde68a;
             font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             padding: 5px 14px;
             border-radius: 999px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .hero h1 {
-            font-size: 1.65rem;
-            line-height: 1.3;
+            font-size: 1.62rem;
+            line-height: 1.28;
             font-weight: 800;
             margin-bottom: 6px;
         }
         .hero-sub {
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             color: #d1fae5;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
-        /* Quick Summary Grid inside Hero */
+        /* Real-time Countdown */
+        .countdown-box {
+            background: rgba(8, 34, 26, 0.55);
+            border: 1px solid rgba(253, 230, 138, 0.35);
+            border-radius: 14px;
+            padding: 14px 12px;
+            margin-bottom: 16px;
+        }
+        .countdown-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #fde68a;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .cd-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 9px 6px;
+        }
+        .cd-num {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+        .cd-unit {
+            display: block;
+            font-size: 0.72rem;
+            color: #a7f3d0;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .cd-done {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fde68a;
+            padding: 6px 0;
+        }
+        /* Summary Grid */
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             text-align: left;
-            margin-top: 10px;
         }
         .summary-item {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
-            padding: 12px;
+            padding: 11px 12px;
         }
         .summary-item span {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             color: #a7f3d0;
@@ -94,7 +141,7 @@
         }
         .summary-item strong {
             display: block;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--white);
             margin-top: 2px;
             line-height: 1.35;
@@ -127,7 +174,6 @@
             padding: 7px 13px;
             border-radius: 999px;
             white-space: nowrap;
-            transition: background 0.2s, color 0.2s;
         }
         .nav-link.donasi-nav {
             background: var(--gold);
@@ -136,23 +182,101 @@
         /* Main Container */
         .container {
             max-width: 720px;
-            margin: 20px auto 0;
+            margin: 18px auto 0;
             padding: 0 16px;
         }
         .section {
             background: var(--white);
             border-radius: 16px;
-            padding: 24px 22px;
+            padding: 22px 20px;
             margin-bottom: 18px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             scroll-margin-top: 66px;
         }
+        /* Top PDF Card */
+        .top-pdf-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-top: 4px solid var(--emerald-dark);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+        .top-pdf-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 10px;
+        }
+        .pdf-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: center;
+            color: var(--white);
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.94;
+        }
+        .btn-drive { background: var(--emerald-dark); }
+        .btn-dl { background: var(--gold); }
+        .btn-wa-1 { background: var(--wa); margin-top: 10px; }
+        .btn-wa-2 { background: var(--wa-dark); margin-top: 10px; }
+        .info-aman {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--emerald-dark);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.83rem;
+            color: #475569;
+        }
+        /* Appeal Letter Box */
+        .appeal-box {
+            background: linear-gradient(180deg, #fffdf7 0%, #fdf6e3 100%);
+            border: 1.5px solid #e7c86e;
+            border-radius: 14px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+        .appeal-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .appeal-box p {
+            color: #292524;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .appeal-box p:last-child {
+            margin-bottom: 0;
+        }
         .section-title {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 1.18rem;
+            font-size: 1.16rem;
             color: var(--emerald-dark);
             font-weight: 800;
             padding-bottom: 10px;
@@ -187,7 +311,7 @@
             border-left: 4px solid var(--emerald);
             border-radius: 10px;
             padding: 14px 16px;
-            margin: 10px 0;
+            margin: 12px 0;
         }
         .highlight-box p {
             margin-bottom: 6px;
@@ -266,7 +390,7 @@
             border-radius: 14px;
             padding: 20px 16px;
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .donasi-label {
             font-size: 0.76rem;
@@ -296,49 +420,6 @@
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        .btn-copy:hover {
-            opacity: 0.92;
-        }
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 11px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-align: center;
-            color: var(--white);
-            margin-top: 10px;
-            transition: opacity 0.2s;
-        }
-        .btn:hover {
-            opacity: 0.94;
-        }
-        .btn-wa-1 { background: var(--wa); }
-        .btn-wa-2 { background: var(--wa-dark); }
-        .btn-drive { background: var(--emerald-dark); }
-        .btn-dl { background: var(--gold); }
-        .info-aman {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-left: 4px solid var(--emerald-dark);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-top: 10px;
-            font-size: 0.83rem;
-            color: #475569;
-        }
-        .pdf-divider {
-            margin: 20px 0 12px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--muted);
-            text-align: center;
         }
         .pengesahan {
             display: grid;
@@ -370,8 +451,11 @@
             padding: 16px 12px 0;
         }
         @media (max-width: 600px) {
-            .summary-grid, .pengesahan {
+            .summary-grid, .pengesahan, .pdf-btn-row {
                 grid-template-columns: 1fr;
+            }
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
             .hero h1 {
                 font-size: 1.4rem;
@@ -379,8 +463,8 @@
             .nav-inner {
                 justify-content: flex-start;
             }
-            .section {
-                padding: 20px 16px;
+            .section, .top-pdf-card {
+                padding: 18px 16px;
             }
         }
     </style>
@@ -389,9 +473,19 @@
 
     <header class="hero">
         <div class="hero-inner">
-            <div class="badge">Proposal Kegiatan &amp; Tabligh Akbar</div>
+            <div class="badge">Surat Permohonan Donasi &amp; Proposal</div>
             <h1>Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M</h1>
             <p class="hero-sub">Masjid Jami' Al-Falah • Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</p>
+
+            <div class="countdown-box" aria-live="polite">
+                <div class="countdown-label">Hitung Mundur Menuju Tabligh Akbar (1 Jan 2027 • 19.30 WIB)</div>
+                <div id="countdownDisplay" class="countdown-grid">
+                    <div class="cd-item"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">Hari</span></div>
+                    <div class="cd-item"><span class="cd-num" id="cdHours">--</span><span class="cd-unit">Jam</span></div>
+                    <div class="cd-item"><span class="cd-num" id="cdMinutes">--</span><span class="cd-unit">Menit</span></div>
+                    <div class="cd-item"><span class="cd-num" id="cdSeconds">--</span><span class="cd-unit">Detik</span></div>
+                </div>
+            </div>
 
             <div class="summary-grid">
                 <div class="summary-item">
@@ -403,7 +497,7 @@
                     <strong>19.30 WIB • Halaman Masjid</strong>
                 </div>
                 <div class="summary-item">
-                    <span>Total Anggaran</span>
+                    <span>Kebutuhan Anggaran</span>
                     <strong>Rp12.100.000</strong>
                 </div>
             </div>
@@ -412,7 +506,8 @@
 
     <nav class="sticky-nav">
         <div class="nav-inner">
-            <a href="#info" class="nav-link">Ringkasan</a>
+            <a href="#permohonan" class="nav-link">Permohonan</a>
+            <a href="#info" class="nav-link">Proposal</a>
             <a href="#panitia" class="nav-link">Panitia</a>
             <a href="#rab" class="nav-link">Anggaran</a>
             <a href="#donasi" class="nav-link donasi-nav">💰 Donasi &amp; WA</a>
@@ -421,7 +516,39 @@
 
     <main class="container">
 
-        <!-- 1. Ringkasan & Latar Belakang -->
+        <!-- Akses PDF di Bagian Atas -->
+        <div class="top-pdf-card">
+            <div class="top-pdf-title">Dokumen Proposal &amp; Rincian Anggaran Resmi</div>
+            <div class="pdf-btn-row">
+                <a href="https://drive.google.com/file/d/1Eqy63ZlaDY0KndvKGP2-QcgVE-rrsnTU/view?usp=sharing" target="_blank" class="btn btn-drive">
+                    📄 Buka Pratinjau PDF
+                </a>
+                <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" download class="btn btn-dl">
+                    ⬇️ Unduh File PDF
+                </a>
+            </div>
+            <div class="info-aman">
+                <strong>Catatan aman:</strong> Jika di HP muncul pilihan akun Google atau tombol <strong>Oke</strong> saat membuka pratinjau PDF, itu hal wajar untuk membuka dokumen Google Drive—<strong>aman dan tidak mengambil data pribadi</strong>.
+            </div>
+        </div>
+
+        <!-- Surat Permohonan Donasi -->
+        <section id="permohonan" class="section">
+            <h2 class="section-title"><span class="section-num">★</span> Surat Permohonan Bantuan Donasi</h2>
+            <div class="appeal-box">
+                <span class="appeal-badge">Ajakan Amal Jariah &amp; Syiar Islam</span>
+                <p><strong>Assalamu'alaikum Warahmatullahi Wabarakatuh.</strong> Kepada Yth. Bapak/Ibu/Saudara/i para dermawan dan muhsinin di tempat.</p>
+                <p>
+                    Menyambut Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H, kami mengajak Bapak/Ibu/Saudara/i mengambil bagian dalam kebaikan <strong>Tabligh Akbar</strong> di Masjid Jami' Al-Falah. Setiap rupiah yang dititipkan insyaallah menjadi aliran pahala jariyah—menguatkan majelis ilmu, memuliakan penceramah serta para ajengan, dan menjamu jamaah yang hadir.
+                </p>
+                <p>
+                    Kebutuhan anggaran kegiatan ini sebesar <strong>Rp12.100.000</strong> secara transparan terinci di bagian Anggaran di bawah. Berapapun nominal yang diberikan, dengan penuh keikhlasan akan sangat berarti bagi kelancaran acara.
+                </p>
+            </div>
+            <a href="#donasi" class="btn btn-wa-1">💰 Salurkan &amp; Konfirmasi Donasi Sekarang</a>
+        </section>
+
+        <!-- 1. Latar Belakang & Tujuan -->
         <section id="info" class="section">
             <h2 class="section-title"><span class="section-num">1</span> Latar Belakang &amp; Tujuan</h2>
             <p>
@@ -603,7 +730,7 @@
         <section id="donasi" class="section">
             <h2 class="section-title"><span class="section-num">4</span> Penyaluran Donasi &amp; Konfirmasi</h2>
             <p>
-                Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp. Semoga setiap bantuan menjadi amal jariah dan dibalas berlipat ganda oleh Allah SWT.
+                Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp. Semoga setiap bantuan menjadi amal jariah dan dibalas berlipat ganda oleh Allah SWT. Jazakumullah khairan katsiran.
             </p>
 
             <div class="donasi-card">
@@ -619,18 +746,6 @@
 
             <a href="https://wa.me/6285871881879?text=Assalamu%27alaikum%20Pak%20Sam%20sam%20%28Sie%20Dana%20%26%20Usaha%29%2C%0A%0ASaya%20ingin%20bertanya%20/%20berkoordinasi%20terkait%20donasi%20untuk%20kegiatan%20%2APeringatan%20Isra%20Mi%27raj%201448%20H%20Masjid%20Jami%27%20Al-Falah%2A.%0A%E2%80%A2%20Nama%3A%20%0A%E2%80%A2%20Keperluan%20/%20Pertanyaan%3A%20%0A%0ATerima%20kasih.%20Wassalamu%27alaikum." target="_blank" class="btn btn-wa-2">
                 💬 Info &amp; Koordinasi — Sam sam Saepul (Sie Danus)
-            </a>
-
-            <div class="pdf-divider">Ingin menyimpan atau mencetak dokumen PDF resmi?</div>
-
-            <a href="https://drive.google.com/file/d/1Eqy63ZlaDY0KndvKGP2-QcgVE-rrsnTU/view?usp=sharing" target="_blank" class="btn btn-drive">
-                📄 Buka Pratinjau PDF (Google Drive)
-            </a>
-            <div class="info-aman">
-                <strong>Catatan aman:</strong> Jika di HP muncul pilihan akun Google atau tombol <strong>Oke</strong>, itu hal wajar untuk membuka dokumen Google Drive—aman dan tidak mengambil data pribadi.
-            </div>
-            <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" download class="btn btn-dl">
-                ⬇️ Unduh File Proposal (PDF)
             </a>
         </section>
 
@@ -662,6 +777,34 @@
     </footer>
 
     <script>
+        // Hitung mundur real-time ke Jumat, 1 Januari 2027 pukul 19:30 WIB (+07:00)
+        const targetTime = new Date("2027-01-01T19:30:00+07:00").getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetTime - now;
+            const display = document.getElementById("countdownDisplay");
+
+            if (diff <= 0) {
+                display.className = "cd-done";
+                display.innerHTML = "Acara Tabligh Akbar Peringatan Isra Mi'raj 1448 H sedang / telah berlangsung.";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("cdDays").innerText = String(days).padStart(2, "0");
+            document.getElementById("cdHours").innerText = String(hours).padStart(2, "0");
+            document.getElementById("cdMinutes").innerText = String(minutes).padStart(2, "0");
+            document.getElementById("cdSeconds").innerText = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
         function copyRek() {
             const rek = document.getElementById("rekNumber").innerText;
             navigator.clipboard.writeText(rek).then(() => {
