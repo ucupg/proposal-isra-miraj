@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Proposal & Donasi Isra Mi'raj 1448 H — Masjid Jami' Al-Falah </title>
+    <title>Proposal dan donasi Isra Mi'raj 1448 H — Masjid Jami' Al-Falah</title>
     <style>
         :root {
             --emerald-dark: #0b3b2c;
@@ -304,6 +304,18 @@
             background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
             border-radius: 999px;
             transition: width 0.5s ease;
+        }
+        .surplus-pill {
+            display: none;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #e7c86e;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-top: 8px;
+            text-align: center;
         }
         .progress-meta {
             display: flex;
@@ -732,7 +744,7 @@
 
     <header class="hero">
         <div class="hero-inner">
-            <div class="badge">Surat Permohonan Donasi &amp; Proposal</div>
+            <div class="badge">Proposal dan donasi</div>
             <h1>Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M</h1>
             <p class="hero-sub">Masjid Jami' Al-Falah • Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</p>
 
@@ -793,7 +805,7 @@
                     <strong id="totalCollectedText">Rp0</strong>
                 </div>
                 <div class="stat-box">
-                    <span>Sisa Target</span>
+                    <span id="remainingTargetLabel">Sisa Target</span>
                     <strong id="remainingTargetText">Rp12.100.000</strong>
                 </div>
                 <div class="stat-box">
@@ -814,6 +826,7 @@
                     <span id="donorCountText">0 donatur tercatat</span>
                     <span>Update otomatis dari sheet</span>
                 </div>
+                <div class="surplus-pill" id="surplusPill"></div>
             </div>
 
             <div class="big-donor-board">
@@ -857,7 +870,7 @@
         </div>
 
         <section id="permohonan" class="section">
-            <h2 class="section-title"><span class="section-num">★</span> Surat Permohonan Bantuan Donasi</h2>
+            <h2 class="section-title"><span class="section-num">★</span> Proposal dan donasi</h2>
             <div class="appeal-box">
                 <span class="appeal-badge">Ajakan Amal Jariah &amp; Syiar Islam</span>
                 <p><strong>Assalamu'alaikum Warahmatullahi Wabarakatuh.</strong> Kepada Yth. Bapak/Ibu/Saudara/i para dermawan dan muhsinin di tempat.</p>
@@ -1158,15 +1171,30 @@
         function renderDonors(donors) {
             const validDonors = donors.filter(d => d.name && d.amount > 0);
             const total = validDonors.reduce((sum, d) => sum + d.amount, 0);
-            const remaining = Math.max(0, TARGET_BUDGET - total);
-            const pct = Math.min(100, Math.round((total / TARGET_BUDGET) * 100));
+            const diff = TARGET_BUDGET - total;
+            const isSurplus = diff < 0;
+            const remainingOrSurplus = Math.abs(diff);
+            const exactPct = (total / TARGET_BUDGET) * 100;
+            const barPct = Math.min(100, Math.round(exactPct));
 
             document.getElementById("totalCollectedText").innerText = formatRupiah(total);
-            document.getElementById("remainingTargetText").innerText = formatRupiah(remaining);
+            document.getElementById("remainingTargetLabel").innerText = isSurplus ? "Kelebihan Dana" : "Sisa Target";
+            document.getElementById("remainingTargetText").innerText = formatRupiah(remainingOrSurplus);
             document.getElementById("donorCountBigText").innerText = validDonors.length + " Orang";
-            document.getElementById("progressBarFill").style.width = pct + "%";
-            document.getElementById("progressPercentText").innerText = pct + "% dari target tercapai";
+            document.getElementById("progressBarFill").style.width = barPct + "%";
+            document.getElementById("progressPercentText").innerText = isSurplus
+                ? `${exactPct.toFixed(1)}% dari target (Terpenuhi!)`
+                : `${barPct}% dari target tercapai`;
             document.getElementById("donorCountText").innerText = validDonors.length + " donatur tercatat";
+
+            const surplusPill = document.getElementById("surplusPill");
+            if (isSurplus) {
+                surplusPill.style.display = "block";
+                surplusPill.innerText = `🎉 Target terpenuhi! Kelebihan ${formatRupiah(remainingOrSurplus)} (dialokasikan untuk kas masjid / kegiatan berikutnya)`;
+            } else {
+                surplusPill.style.display = "none";
+                surplusPill.innerText = "";
+            }
 
             const bigGrid = document.getElementById("bigDonorGrid");
             const track = document.getElementById("tickerTrack");
