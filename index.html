@@ -223,6 +223,125 @@
             color: var(--muted);
             margin-bottom: 16px;
         }
+
+        /* Hero Card Donasi Terbesar Saat Ini (Psychological Anchor) */
+        .top-donor-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2a1d06 0%, #5c3d0a 48%, #0b3b2c 100%);
+            border: 2px solid #f2c94c;
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            margin-bottom: 14px;
+            color: #fffbeb;
+            box-shadow: 0 10px 26px rgba(120, 53, 15, 0.18);
+        }
+        .top-donor-hero::after {
+            content: "";
+            position: absolute;
+            top: -45%;
+            left: -25%;
+            width: 55%;
+            height: 190%;
+            background: linear-gradient(90deg, transparent, rgba(255, 248, 214, 0.16), transparent);
+            transform: rotate(18deg);
+            animation: shimmerSweep 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes shimmerSweep {
+            0%, 70% { left: -45%; opacity: 0; }
+            85% { opacity: 1; }
+            100% { left: 120%; opacity: 0; }
+        }
+        .top-donor-toprow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .crown-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(253, 224, 71, 0.18);
+            border: 1px solid rgba(253, 224, 71, 0.65);
+            color: #fef08a;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fde047;
+            box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.8);
+            animation: pulseRing 1.8s infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.8); }
+            70% { box-shadow: 0 0 0 9px rgba(253, 224, 71, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0); }
+        }
+        .top-donor-main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .top-donor-name {
+            font-size: 1.42rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .top-donor-note {
+            font-size: 0.84rem;
+            color: #fde68a;
+            margin-top: 3px;
+        }
+        .top-donor-amount {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: #fef08a;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(254, 240, 138, 0.45);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .top-donor-nudge {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(254, 240, 138, 0.35);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #ecfdf5;
+            position: relative;
+            z-index: 1;
+        }
+        .nudge-link {
+            color: #fef08a;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         .big-stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -357,6 +476,24 @@
             align-items: center;
             gap: 10px;
         }
+        .big-donor-card.rank-1 {
+            grid-column: 1 / -1;
+            background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid var(--gold);
+            border-left: 6px solid #92400e;
+        }
+        .rank-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-right: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #e7c86e;
+            vertical-align: middle;
+        }
         .big-donor-name {
             font-size: 0.96rem;
             font-weight: 800;
@@ -377,6 +514,10 @@
             border-radius: 8px;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
+        }
+        .big-donor-card.rank-1 .big-donor-amount {
+            background: var(--emerald-dark);
+            color: #fef08a;
         }
         .ticker-wrap {
             overflow: hidden;
@@ -405,6 +546,11 @@
             color: #292524;
             white-space: nowrap;
             flex-shrink: 0;
+        }
+        .donor-chip.top-chip {
+            background: #fef08a;
+            border-color: #c59b27;
+            font-weight: 700;
         }
         .donor-chip strong {
             color: var(--emerald-dark);
@@ -731,6 +877,12 @@
             .spotlight-title {
                 font-size: 1.16rem;
             }
+            .top-donor-name {
+                font-size: 1.22rem;
+            }
+            .top-donor-amount {
+                font-size: 1.32rem;
+            }
             .nav-inner {
                 justify-content: flex-start;
             }
@@ -799,6 +951,28 @@
                 Terima kasih kepada para muhsinin yang telah mendahului beramal jariyah. Yuk, ikut menyusul agar target syiar Isra Mi'raj 1448 H segera tercapai!
             </p>
 
+            <!-- Kartu Spotlight Donasi Terbesar Saat Ini -->
+            <div class="top-donor-hero" id="topDonorHero">
+                <div class="top-donor-toprow">
+                    <span class="crown-pill">
+                        <span class="pulse-dot"></span>
+                        👑 Donasi Terbesar Saat Ini
+                    </span>
+                    <span style="font-size:0.78rem; color:#fde68a; font-weight:700;">Apresiasi Muhsinin</span>
+                </div>
+                <div class="top-donor-main">
+                    <div>
+                        <div class="top-donor-name" id="topDonorName">Memuat...</div>
+                        <div class="top-donor-note" id="topDonorNote">Menarik data terbaru dari panitia</div>
+                    </div>
+                    <div class="top-donor-amount" id="topDonorAmount">Rp0</div>
+                </div>
+                <div class="top-donor-nudge">
+                    <span id="topDonorGapText">Jadilah pelopor kebaikan pertama hari ini.</span>
+                    <a href="#donasi" class="nudge-link">Ikut menyusul / melampaui →</a>
+                </div>
+            </div>
+
             <div class="big-stats-grid">
                 <div class="stat-box featured">
                     <span>Total Donasi Masuk</span>
@@ -831,8 +1005,8 @@
 
             <div class="big-donor-board">
                 <div class="board-heading">
-                    <span>🏆 Daftar Donatur yang Sudah Berdonasi</span>
-                    <span style="font-size:0.75rem; font-weight:700; color:#92400e;">Tampil Besar</span>
+                    <span>🏆 Daftar Donatur (Diurutkan dari Terbesar)</span>
+                    <span style="font-size:0.75rem; font-weight:700; color:#92400e;">Peringkat Aktif</span>
                 </div>
                 <div class="big-donor-grid" id="bigDonorGrid"></div>
             </div>
@@ -1169,7 +1343,10 @@
         }
 
         function renderDonors(donors) {
-            const validDonors = donors.filter(d => d.name && d.amount > 0);
+            const validDonors = donors
+                .filter(d => d.name && d.amount > 0)
+                .sort((a, b) => b.amount - a.amount);
+
             const total = validDonors.reduce((sum, d) => sum + d.amount, 0);
             const diff = TARGET_BUDGET - total;
             const isSurplus = diff < 0;
@@ -1196,36 +1373,67 @@
                 surplusPill.innerText = "";
             }
 
+            const topDonorName = document.getElementById("topDonorName");
+            const topDonorNote = document.getElementById("topDonorNote");
+            const topDonorAmount = document.getElementById("topDonorAmount");
+            const topDonorGapText = document.getElementById("topDonorGapText");
+
             const bigGrid = document.getElementById("bigDonorGrid");
             const track = document.getElementById("tickerTrack");
             const fullList = document.getElementById("donorFullList");
 
             if (validDonors.length === 0) {
+                topDonorName.innerText = "Belum ada donasi tercatat";
+                topDonorNote.innerText = "Posisi teratas masih terbuka";
+                topDonorAmount.innerText = "Rp0";
+                topDonorGapText.innerText = "Jadilah pelopor kebaikan pertama untuk syiar Isra Mi'raj.";
+
                 bigGrid.innerHTML = `<div class="big-donor-card"><div><div class="big-donor-name">Belum ada donatur tercatat</div><div class="big-donor-note">Jadilah donatur pertama!</div></div></div>`;
                 track.innerHTML = `<div class="donor-chip">Belum ada data donatur yang dipublikasikan.</div>`;
                 fullList.innerHTML = `<div class="donor-row"><span>Belum ada donatur tercatat.</span></div>`;
                 return;
             }
 
-            bigGrid.innerHTML = validDonors.map(d =>
-                `<div class="big-donor-card">
+            const top1 = validDonors[0];
+            const top2 = validDonors[1];
+
+            topDonorName.innerText = top1.name;
+            topDonorNote.innerText = top1.note ? `Catatan: ${top1.note}` : "Tercatat oleh bendahara panitia";
+            topDonorAmount.innerText = formatRupiah(top1.amount);
+
+            if (top2) {
+                const gap = Math.max(0, top1.amount - top2.amount);
+                topDonorGapText.innerText = gap === 0
+                    ? `Imbang di posisi #1 bersama ${top2.name} — selisih Rp0.`
+                    : `Unggul ${formatRupiah(gap)} dari posisi #2 (${top2.name}).`;
+            } else {
+                topDonorGapText.innerText = "Memimpin papan donatur sementara — mari saling menyusul dalam kebaikan.";
+            }
+
+            bigGrid.innerHTML = validDonors.map((d, idx) => {
+                const rank = idx + 1;
+                const badgeText = rank === 1 ? "👑 Terbesar" : `#${rank}`;
+                const cardClass = rank === 1 ? "big-donor-card rank-1" : "big-donor-card";
+                return `<div class="${cardClass}">
                     <div>
-                        <div class="big-donor-name">${escapeHtml(d.name)}</div>
+                        <div class="big-donor-name"><span class="rank-badge">${badgeText}</span>${escapeHtml(d.name)}</div>
                         ${d.note ? `<div class="big-donor-note">${escapeHtml(d.note)}</div>` : ""}
                     </div>
                     <div class="big-donor-amount">${formatRupiah(d.amount)}</div>
-                </div>`
-            ).join("");
+                </div>`;
+            }).join("");
 
-            const chipsHtml = validDonors.map(d =>
-                `<div class="donor-chip"><strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`
-            ).join("");
+            const chipsHtml = validDonors.map((d, idx) => {
+                const prefix = idx === 0 ? "👑 " : "";
+                const chipClass = idx === 0 ? "donor-chip top-chip" : "donor-chip";
+                return `<div class="${chipClass}">${prefix}<strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`;
+            }).join("");
 
             track.innerHTML = chipsHtml + chipsHtml;
 
-            fullList.innerHTML = validDonors.map(d =>
+            fullList.innerHTML = validDonors.map((d, idx) =>
                 `<div class="donor-row">
-                    <span><strong>${escapeHtml(d.name)}</strong>${d.note ? " <small style='color:#64748b'>(" + escapeHtml(d.note) + ")</small>" : ""}</span>
+                    <span><strong>#${idx + 1} ${escapeHtml(d.name)}</strong>${d.note ? " <small style='color:#64748b'>(" + escapeHtml(d.note) + ")</small>" : ""}</span>
                     <strong>${formatRupiah(d.amount)}</strong>
                 </div>`
             ).join("");
