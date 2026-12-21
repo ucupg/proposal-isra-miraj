@@ -186,6 +186,41 @@
         .progress-caption { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
         .surplus-note { display: none; background: var(--gold-wash); border-left: 3px solid var(--gold); padding: 10px 12px; font-size: 0.84rem; font-weight: 700; color: #6b4c08; margin-bottom: 14px; }
 
+        /* Ticker Nama Donatur Berjalan */
+        .marquee-wrap {
+            overflow: hidden;
+            background: var(--gold-wash);
+            border: 1px solid #e4cb85;
+            border-left: 4px solid var(--gold);
+            padding: 10px 0;
+            margin-bottom: 16px;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 10px;
+            padding-left: 10px;
+            animation: donorMarquee 28s linear infinite;
+        }
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        .marquee-chip {
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            padding: 5px 12px;
+            font-size: 0.82rem;
+            color: var(--ink);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .marquee-chip strong { color: var(--emerald-deep); }
+        .marquee-chip span { color: #7a5708; font-weight: 800; font-variant-numeric: tabular-nums; }
+        @keyframes donorMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
         .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
         .btn { display: inline-block; padding: 12px 18px; font-size: 0.88rem; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; border: none; transition: opacity 0.2s; }
         .btn:hover { opacity: 0.9; }
@@ -364,6 +399,10 @@
                     <span id="donorCountText">0 titipan tercatat</span>
                 </div>
                 <div class="surplus-note" id="surplusPill"></div>
+
+                <div class="marquee-wrap" title="Sentuh atau arahkan kursor untuk menjeda">
+                    <div class="marquee-track" id="marqueeTrack"></div>
+                </div>
 
                 <div class="btn-group">
                     <a href="#donasi" class="btn btn-gold">Ikut Patungan Seikhlasnya</a>
@@ -598,15 +637,22 @@
             surplusPill.style.display = isSurplus ? "block" : "none";
             if (isSurplus) surplusPill.innerText = `Alhamdulillah, target terpenuhi. Kelebihan ${formatRupiah(absDiff)} dialokasikan untuk kas masjid / kegiatan berikutnya.`;
 
+            const marqueeTrack = document.getElementById("marqueeTrack");
             const namesTop = document.getElementById("namesTop");
             const namesMore = document.getElementById("namesMore");
             const toggleBtn = document.getElementById("toggleBtn");
 
             if (!list.length) {
+                marqueeTrack.innerHTML = `<div class="marquee-chip">Belum ada titipan tercatat • <span>Insyaallah segera menyusul</span></div>`;
                 namesTop.innerHTML = `<div class="name-pill"><div><strong>Belum ada nama tercatat</strong><small>Insyaallah segera menyusul</small></div><div class="name-amt">Rp0</div></div>`;
                 toggleBtn.style.display = "none";
                 return;
             }
+
+            const chips = list.map(d =>
+                `<div class="marquee-chip"><strong>${escapeHtml(d.name)}</strong> • <span>${formatRupiah(d.amount)}</span></div>`
+            ).join("");
+            marqueeTrack.innerHTML = chips + chips;
 
             const buildPill = d => `
                 <div class="name-pill">
