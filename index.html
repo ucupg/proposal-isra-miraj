@@ -83,59 +83,15 @@
             font-weight: 700;
             margin-bottom: 12px;
         }
-        .hero-loc {
-            font-size: clamp(0.86rem, 1.3vw, 0.98rem);
-            color: #c6ded3;
-            max-width: 52ch;
-        }
-        .hero-right {
-            border-left: 1px solid rgba(255, 255, 255, 0.18);
-            padding-left: clamp(0px, 3vw, 28px);
-        }
-        .cd-label {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--gold-bright);
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        .cd-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-        .cd-cell {
-            background: rgba(255, 255, 255, 0.07);
-            border-top: 2px solid var(--gold-bright);
-            padding: 8px 6px;
-            text-align: center;
-        }
-        .cd-num {
-            display: block;
-            font-family: var(--serif);
-            font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-            font-weight: 700;
-            line-height: 1.1;
-            font-variant-numeric: tabular-nums;
-        }
-        .cd-unit {
-            display: block;
-            font-size: 0.66rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #a9cebd;
-            margin-top: 3px;
-        }
+        .hero-loc { font-size: clamp(0.86rem, 1.3vw, 0.98rem); color: #c6ded3; max-width: 52ch; }
+        .hero-right { border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: clamp(0px, 3vw, 28px); }
+        .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-bright); font-weight: 700; margin-bottom: 10px; }
+        .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+        .cd-cell { background: rgba(255, 255, 255, 0.07); border-top: 2px solid var(--gold-bright); padding: 8px 6px; text-align: center; }
+        .cd-num { display: block; font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .cd-unit { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: #a9cebd; margin-top: 3px; }
         .cd-done { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); padding: 10px 0; }
-        .meta-strip {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px 14px;
-            padding-top: 14px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.22);
-        }
+        .meta-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.22); }
         .meta-item span { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: #a9cebd; }
         .meta-item strong { display: block; font-size: 0.88rem; margin-top: 2px; line-height: 1.3; }
         .meta-item.full {
@@ -189,64 +145,29 @@
 
         .wrap { max-width: 1080px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 32px) 64px; }
 
-        /* Panggung Donasi */
+        /* Panggung Kolektif & Daftar Setara */
         .donation-stage {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: clamp(18px, 3.5vw, 36px);
             padding-bottom: clamp(28px, 4vw, 44px);
             border-bottom: 2px solid var(--ink);
-            margin-bottom: clamp(28px, 4vw, 44px);
+            margin-bottom: clamp(24px, 4vw, 38px);
             scroll-margin-top: 64px;
         }
         .stage-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); margin-bottom: 8px; }
         .stage-title { font-family: var(--serif); font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.2; margin-bottom: 10px; }
         .stage-desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 18px; max-width: 58ch; }
 
-        .top-donor-card {
-            background: var(--ink);
-            color: #f9f7f1;
-            padding: clamp(16px, 3vw, 22px);
-            border-left: 5px solid var(--gold-bright);
+        .ukhuwah-banner {
+            background: var(--emerald-tint);
+            border-left: 4px solid var(--emerald-deep);
+            padding: 14px 18px;
             margin-bottom: 18px;
+            color: var(--emerald-deep);
         }
-        .top-donor-label {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold-bright);
-            margin-bottom: 10px;
-        }
-        .pulse-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--gold-bright);
-            margin-right: 6px;
-            animation: blink 1.8s infinite;
-        }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-        .top-donor-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
-        .top-donor-name { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 700; color: #ffffff; line-height: 1.2; }
-        .top-donor-amount { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 800; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
-        .top-donor-note { font-size: 0.82rem; color: #c8cec9; margin-top: 6px; }
-        .top-donor-foot {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.2);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.82rem;
-            color: #e4e9e5;
-        }
-        .top-donor-foot a { color: var(--gold-bright); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        .ukhuwah-banner strong { display: block; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+        .ukhuwah-banner p { font-size: 0.92rem; line-height: 1.55; }
 
         .kpi-row {
             display: grid;
@@ -259,10 +180,11 @@
         }
         .kpi span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
         .kpi strong { display: block; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 800; color: var(--emerald-deep); margin-top: 2px; font-variant-numeric: tabular-nums; }
-        .progress-track { width: 100%; height: 10px; background: var(--paper-alt); overflow: hidden; margin-bottom: 8px; }
-        .progress-fill { height: 100%; width: 0%; background: var(--emerald-deep); transition: width 0.5s ease; }
+
+        .progress-track { width: 100%; height: 11px; background: var(--paper-alt); overflow: hidden; margin-bottom: 8px; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald-deep), var(--gold)); transition: width 0.5s ease; }
         .progress-caption { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
-        .surplus-note { display: none; background: var(--gold-wash); border-left: 3px solid var(--gold); padding: 8px 12px; font-size: 0.82rem; font-weight: 700; color: #6b4c08; margin-bottom: 12px; }
+        .surplus-note { display: none; background: var(--gold-wash); border-left: 3px solid var(--gold); padding: 10px 12px; font-size: 0.84rem; font-weight: 700; color: #6b4c08; margin-bottom: 14px; }
 
         .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
         .btn { display: inline-block; padding: 12px 18px; font-size: 0.88rem; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; border: none; transition: opacity 0.2s; }
@@ -272,47 +194,32 @@
         .btn-wa { background: var(--wa); color: #ffffff; }
         .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 
+        /* Daftar Muhsinin Setara (Tanpa Ranking & Tanpa Nominal Individu) */
         .donor-ledger { background: var(--surface); border: 1px solid var(--rule); padding: 18px; }
         .ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 10px; }
         .ledger-head h3 { font-family: var(--serif); font-size: 1.05rem; }
         .ledger-head span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-        .ledger-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--rule); }
-        .ledger-item:last-child { border-bottom: none; }
-        .ledger-item.is-top { background: var(--gold-wash); margin: 0 -18px; padding: 12px 18px; border-bottom: 1px solid #e4cb85; }
-        .ledger-rank { font-size: 0.7rem; font-weight: 800; color: var(--gold); margin-right: 6px; }
-        .ledger-name { font-size: 0.92rem; font-weight: 700; }
-        .ledger-note { font-size: 0.76rem; color: var(--muted); }
-        .ledger-amt { font-size: 0.95rem; font-weight: 800; color: var(--emerald-deep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .ledger-subnote { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .name-pill {
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            padding: 9px 11px;
+        }
+        .name-pill strong { display: block; font-size: 0.9rem; color: var(--ink); }
+        .name-pill small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
         .toggle-btn { width: 100%; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--rule); padding: 9px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-        .ledger-more { display: none; margin-top: 8px; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--rule); padding-top: 6px; }
+        .ledger-more { display: none; margin-top: 8px; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--rule); padding-top: 8px; }
 
         /* Dalil Pendukung */
-        .dalil-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: clamp(24px, 4vw, 38px);
-        }
-        .dalil-card {
-            background: var(--surface);
-            border: 1px solid var(--rule);
-            border-top: 3px solid var(--gold);
-            padding: 16px;
-        }
-        .dalil-source {
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--emerald);
-            margin-bottom: 6px;
-        }
-        .dalil-card p {
-            font-family: var(--serif);
-            font-size: 0.92rem;
-            color: var(--ink);
-            line-height: 1.55;
-        }
+        .dalil-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: clamp(24px, 4vw, 38px); }
+        .dalil-card { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--gold); padding: 16px; }
+        .dalil-source { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--emerald); margin-bottom: 6px; }
+        .dalil-card p { font-family: var(--serif); font-size: 0.92rem; color: var(--ink); line-height: 1.55; }
 
         .pdf-strip {
             display: flex;
@@ -375,7 +282,7 @@
             .sign-grid { grid-template-columns: 1fr; gap: 12px; }
         }
         @media (max-width: 480px) {
-            .kpi-row { grid-template-columns: 1fr 1fr; }
+            .kpi-row, .names-grid { grid-template-columns: 1fr; }
             .kpi:first-child { grid-column: 1 / -1; }
             .btn-group .btn { width: 100%; }
             .nav-inner a.nav-cta { margin-left: 0; }
@@ -412,7 +319,7 @@
 
     <nav class="nav-bar">
         <div class="nav-inner">
-            <a href="#donatur-live">Donatur &amp; Progres</a>
+            <a href="#donatur-live">Progres &amp; Muhsinin</a>
             <a href="#dalil">Dalil</a>
             <a href="#permohonan">Permohonan</a>
             <a href="#info">Proposal</a>
@@ -425,59 +332,49 @@
     <main class="wrap">
         <section id="donatur-live" class="donation-stage">
             <div>
-                <div class="stage-eyebrow">Update Terkini • Transparansi Panitia</div>
-                <h2 class="stage-title">Sudah Masuk &amp; Tercatat</h2>
+                <div class="stage-eyebrow">Gotong Royong • Transparansi Panitia</div>
+                <h2 class="stage-title">Progres Bersama Jamaah</h2>
                 <p class="stage-desc">
-                    Terima kasih kepada para muhsinin yang telah mendahului beramal jariyah untuk syiar Tabligh Akbar Isra Mi'raj 1448 H.
+                    Setiap titipan—besar maupun kecil—memiliki nilai yang sama di sisi Allah SWT untuk menguatkan syiar Tabligh Akbar Isra Mi'raj 1448 H.
                 </p>
 
-                <div class="top-donor-card">
-                    <div class="top-donor-label">
-                        <span><span class="pulse-dot"></span>Donasi Terbesar Saat Ini</span>
-                        <span>Posisi #1</span>
-                    </div>
-                    <div class="top-donor-row">
-                        <div class="top-donor-name" id="topDonorName">Memuat...</div>
-                        <div class="top-donor-amount" id="topDonorAmount">Rp0</div>
-                    </div>
-                    <div class="top-donor-note" id="topDonorNote">Menarik data terbaru dari panitia</div>
-                    <div class="top-donor-foot">
-                        <span id="topDonorGapText">Jadilah pelopor kebaikan pertama hari ini.</span>
-                        <a href="#donasi">Ikut menyusul →</a>
-                    </div>
+                <div class="ukhuwah-banner">
+                    <strong>Prinsip Apresiasi Panitia</strong>
+                    <p>Kami tidak memeringatkan donatur berdasarkan nominal agar ukhuwah tetap terjaga. Transparansi ditampilkan melalui total dana masuk, sisa kebutuhan, dan nama muhsinin yang berkenan dicantumkan.</p>
                 </div>
 
                 <div class="kpi-row">
                     <div class="kpi"><span>Total Terkumpul</span><strong id="totalCollectedText">Rp0</strong></div>
                     <div class="kpi"><span id="remainingTargetLabel">Sisa Target</span><strong id="remainingTargetText">Rp12.100.000</strong></div>
-                    <div class="kpi"><span>Jumlah Donatur</span><strong id="donorCountBigText">0 Orang</strong></div>
+                    <div class="kpi"><span>Muhsinin Tercatat</span><strong id="donorCountBigText">0 Orang</strong></div>
                 </div>
 
                 <div class="progress-track"><div class="progress-fill" id="progressBarFill"></div></div>
                 <div class="progress-caption">
                     <span id="progressPercentText">0% dari target tercapai</span>
-                    <span id="donorCountText">0 donatur tercatat</span>
+                    <span id="donorCountText">0 titipan tercatat</span>
                 </div>
                 <div class="surplus-note" id="surplusPill"></div>
 
                 <div class="btn-group">
-                    <a href="#donasi" class="btn btn-gold">Salurkan Donasi</a>
+                    <a href="#donasi" class="btn btn-gold">Ikut Patungan Seikhlasnya</a>
                     <a href="https://wa.me/6285774564164?text=Assalamu%27alaikum%20Pak%20Ajat%20%28Bendahara%29%2C%0A%0ASaya%20ingin%20mengonfirmasi%20donasi%20untuk%20kegiatan%20%2APeringatan%20Isra%20Mi%27raj%201448%20H%20Masjid%20Jami%27%20Al-Falah%2A%3A%0A%E2%80%A2%20Nama%20Donatur%3A%20%0A%E2%80%A2%20Nominal%3A%20Rp%20%0A%E2%80%A2%20Tanggal%20Transfer%3A%20%0A%E2%80%A2%20Bukti%20Transfer%3A%20%28terlampir%29%0A%0ATerima%20kasih%2C%20semoga%20berkah.%20Wassalamu%27alaikum." target="_blank" class="btn btn-wa">Konfirmasi via WhatsApp</a>
                 </div>
             </div>
 
             <aside class="donor-ledger">
                 <div class="ledger-head">
-                    <h3>Papan Donatur</h3>
-                    <span>Dari Terbesar</span>
+                    <h3>Daftar Muhsinin</h3>
+                    <span>Setara • Tanpa Peringkat</span>
                 </div>
-                <div id="ledgerTop"></div>
-                <button type="button" class="toggle-btn" id="toggleBtn" onclick="toggleMoreDonors()" style="display:none;">Lihat semua donatur</button>
-                <div class="ledger-more" id="ledgerMore"></div>
+                <p class="ledger-subnote">Urutan sesuai pencatatan bendahara. Donatur boleh meminta nama disembunyikan.</p>
+                <div class="names-grid" id="namesTop"></div>
+                <button type="button" class="toggle-btn" id="toggleBtn" onclick="toggleMoreNames()" style="display:none;">Lihat semua nama</button>
+                <div class="ledger-more" id="namesMore"></div>
             </aside>
         </section>
 
-        <!-- Dalil Pendukung (Parafrase & Rujukan) -->
+        <!-- Dalil Pendukung -->
         <section id="dalil" class="dalil-grid" aria-label="Ayat dan Hadis Pendukung">
             <article class="dalil-card">
                 <div class="dalil-source">QS. Al-Isra' : 1</div>
@@ -652,10 +549,10 @@
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNm3aY0LiBBMJhlFJqdOyAYZNnyjae9AUhT4eDrZLK63bS7uJiEi4xMVUoT1JL-YaWjuzKAd4dlm_u/pub?gid=0&single=true&output=csv";
         const TARGET_BUDGET = 12100000;
         const SAMPLE_DONORS = [
-            { name: "Hamba Allah", amount: 500000, note: "Transfer BCA" },
-            { name: "Bapak Dedi & Keluarga", amount: 300000, note: "Titipan Panitia" },
+            { name: "Hamba Allah", amount: 500000, note: "Titipan Jamaah" },
+            { name: "Bapak Dedi & Keluarga", amount: 300000, note: "Panitia" },
             { name: "Ibu Hj. Neneng", amount: 250000, note: "Sie Danus" },
-            { name: "Kang Asep", amount: 150000, note: "Transfer BRI" }
+            { name: "Kang Asep", amount: 150000, note: "Jamaah" }
         ];
 
         const formatRupiah = num => "Rp" + Number(num || 0).toLocaleString("id-ID");
@@ -675,7 +572,7 @@
         }
 
         function renderDonors(donors) {
-            const list = donors.filter(d => d.name && d.amount > 0).sort((a, b) => b.amount - a.amount);
+            const list = donors.filter(d => d.name && d.amount > 0);
             const total = list.reduce((sum, d) => sum + d.amount, 0);
             const diff = TARGET_BUDGET - total;
             const isSurplus = diff < 0;
@@ -688,61 +585,42 @@
             document.getElementById("donorCountBigText").innerText = list.length + " Orang";
             document.getElementById("progressBarFill").style.width = Math.min(100, Math.round(pct)) + "%";
             document.getElementById("progressPercentText").innerText = isSurplus ? `${pct.toFixed(1)}% tercapai (Terpenuhi!)` : `${Math.round(pct)}% dari target`;
-            document.getElementById("donorCountText").innerText = list.length + " donatur tercatat";
+            document.getElementById("donorCountText").innerText = list.length + " titipan tercatat";
 
             const surplusPill = document.getElementById("surplusPill");
             surplusPill.style.display = isSurplus ? "block" : "none";
-            if (isSurplus) surplusPill.innerText = `Target terpenuhi! Kelebihan ${formatRupiah(absDiff)} dialokasikan untuk kas masjid / kegiatan berikutnya.`;
+            if (isSurplus) surplusPill.innerText = `Alhamdulillah, target terpenuhi. Kelebihan ${formatRupiah(absDiff)} dialokasikan untuk kas masjid / kegiatan berikutnya.`;
 
-            const topName = document.getElementById("topDonorName");
-            const topNote = document.getElementById("topDonorNote");
-            const topAmt = document.getElementById("topDonorAmount");
-            const topGap = document.getElementById("topDonorGapText");
-            const ledgerTop = document.getElementById("ledgerTop");
-            const ledgerMore = document.getElementById("ledgerMore");
+            const namesTop = document.getElementById("namesTop");
+            const namesMore = document.getElementById("namesMore");
             const toggleBtn = document.getElementById("toggleBtn");
 
             if (!list.length) {
-                topName.innerText = "Belum ada donasi tercatat";
-                topNote.innerText = "Posisi teratas masih terbuka";
-                topAmt.innerText = "Rp0";
-                topGap.innerText = "Jadilah pelopor kebaikan pertama hari ini.";
-                ledgerTop.innerHTML = `<div class="ledger-item"><span class="ledger-name">Belum ada data donatur.</span></div>`;
+                namesTop.innerHTML = `<div class="name-pill"><strong>Belum ada nama tercatat</strong><small>Insyaallah segera menyusul</small></div>`;
                 toggleBtn.style.display = "none";
                 return;
             }
 
-            const [t1, t2] = list;
-            topName.innerText = t1.name;
-            topNote.innerText = t1.note ? `Catatan: ${t1.note}` : "Tercatat oleh bendahara panitia";
-            topAmt.innerText = formatRupiah(t1.amount);
-            topGap.innerText = t2
-                ? (t1.amount === t2.amount ? `Imbang di posisi #1 bersama ${t2.name}.` : `Unggul ${formatRupiah(t1.amount - t2.amount)} dari posisi #2 (${t2.name}).`)
-                : "Memimpin sementara — mari ikut menyusul dalam kebaikan.";
-
-            const buildRow = (d, idx) => `
-                <div class="ledger-item${idx === 0 ? " is-top" : ""}">
-                    <div>
-                        <div class="ledger-name"><span class="ledger-rank">#${idx + 1}</span>${escapeHtml(d.name)}</div>
-                        ${d.note ? `<div class="ledger-note">${escapeHtml(d.note)}</div>` : ""}
-                    </div>
-                    <div class="ledger-amt">${formatRupiah(d.amount)}</div>
+            const buildPill = d => `
+                <div class="name-pill">
+                    <strong>${escapeHtml(d.name)}</strong>
+                    <small>${d.note ? escapeHtml(d.note) : "Muhsinin tercatat"}</small>
                 </div>`;
 
-            ledgerTop.innerHTML = list.slice(0, 6).map((d, i) => buildRow(d, i)).join("");
-            const rest = list.slice(6);
+            namesTop.innerHTML = list.slice(0, 8).map(buildPill).join("");
+            const rest = list.slice(8);
             if (rest.length) {
                 toggleBtn.style.display = "block";
-                toggleBtn.innerText = `Lihat ${rest.length} donatur lainnya`;
-                ledgerMore.innerHTML = rest.map((d, i) => buildRow(d, i + 6)).join("");
+                toggleBtn.innerText = `Lihat ${rest.length} nama lainnya`;
+                namesMore.innerHTML = `<div class="names-grid">${rest.map(buildPill).join("")}</div>`;
             } else {
                 toggleBtn.style.display = "none";
-                ledgerMore.style.display = "none";
+                namesMore.style.display = "none";
             }
         }
 
-        function toggleMoreDonors() {
-            const more = document.getElementById("ledgerMore");
+        function toggleMoreNames() {
+            const more = document.getElementById("namesMore");
             more.style.display = more.style.display === "block" ? "none" : "block";
         }
 
