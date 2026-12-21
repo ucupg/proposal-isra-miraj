@@ -145,7 +145,7 @@
 
         .wrap { max-width: 1080px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 32px) 64px; }
 
-        /* Panggung Kolektif & Daftar Setara */
+        /* Panggung Kolektif & Daftar Muhsinin */
         .donation-stage {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -194,12 +194,10 @@
         .btn-wa { background: var(--wa); color: #ffffff; }
         .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 
-        /* Daftar Muhsinin Setara (Tanpa Ranking & Tanpa Nominal Individu) */
+        /* Daftar Muhsinin Beserta Nominal */
         .donor-ledger { background: var(--surface); border: 1px solid var(--rule); padding: 18px; }
-        .ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 10px; }
+        .ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 12px; }
         .ledger-head h3 { font-family: var(--serif); font-size: 1.05rem; }
-        .ledger-head span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-        .ledger-subnote { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
         .names-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -209,9 +207,20 @@
             background: var(--paper);
             border: 1px solid var(--rule);
             padding: 9px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
         }
-        .name-pill strong { display: block; font-size: 0.9rem; color: var(--ink); }
+        .name-pill strong { display: block; font-size: 0.9rem; color: var(--ink); line-height: 1.25; }
         .name-pill small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+        .name-amt {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--emerald-deep);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
         .toggle-btn { width: 100%; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--rule); padding: 9px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
         .ledger-more { display: none; margin-top: 8px; max-height: 220px; overflow-y: auto; border-top: 1px solid var(--rule); padding-top: 8px; }
 
@@ -340,7 +349,7 @@
 
                 <div class="ukhuwah-banner">
                     <strong>Prinsip Apresiasi Panitia</strong>
-                    <p>Kami tidak memeringatkan donatur berdasarkan nominal agar ukhuwah tetap terjaga. Transparansi ditampilkan melalui total dana masuk, sisa kebutuhan, dan nama muhsinin yang berkenan dicantumkan.</p>
+                    <p>Transparansi ditampilkan melalui total dana masuk, sisa kebutuhan, dan nama muhsinin yang berkenan dicantumkan.</p>
                 </div>
 
                 <div class="kpi-row">
@@ -365,9 +374,7 @@
             <aside class="donor-ledger">
                 <div class="ledger-head">
                     <h3>Daftar Muhsinin</h3>
-                    <span>Setara • Tanpa Peringkat</span>
                 </div>
-                <p class="ledger-subnote">Urutan sesuai pencatatan bendahara. Donatur boleh meminta nama disembunyikan.</p>
                 <div class="names-grid" id="namesTop"></div>
                 <button type="button" class="toggle-btn" id="toggleBtn" onclick="toggleMoreNames()" style="display:none;">Lihat semua nama</button>
                 <div class="ledger-more" id="namesMore"></div>
@@ -490,7 +497,7 @@
         <section id="donasi" class="ed-section">
             <div class="ed-label"><div class="ed-num">04</div><h2>Penyaluran Donasi</h2></div>
             <div class="ed-body">
-                <p>Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp agar tercatat oleh bendahara.</p>
+                <p>Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp agar tercatat oleh bendahara. WA juga buat konfirmasi kalo sudah transfer.</p>
                 <div class="rek-block">
                     <div>
                         <div class="rek-kicker">Bank BCA • Rekening Resmi Panitia</div>
@@ -596,15 +603,18 @@
             const toggleBtn = document.getElementById("toggleBtn");
 
             if (!list.length) {
-                namesTop.innerHTML = `<div class="name-pill"><strong>Belum ada nama tercatat</strong><small>Insyaallah segera menyusul</small></div>`;
+                namesTop.innerHTML = `<div class="name-pill"><div><strong>Belum ada nama tercatat</strong><small>Insyaallah segera menyusul</small></div><div class="name-amt">Rp0</div></div>`;
                 toggleBtn.style.display = "none";
                 return;
             }
 
             const buildPill = d => `
                 <div class="name-pill">
-                    <strong>${escapeHtml(d.name)}</strong>
-                    <small>${d.note ? escapeHtml(d.note) : "Muhsinin tercatat"}</small>
+                    <div>
+                        <strong>${escapeHtml(d.name)}</strong>
+                        ${d.note ? `<small>${escapeHtml(d.note)}</small>` : ""}
+                    </div>
+                    <div class="name-amt">${formatRupiah(d.amount)}</div>
                 </div>`;
 
             namesTop.innerHTML = list.slice(0, 8).map(buildPill).join("");
