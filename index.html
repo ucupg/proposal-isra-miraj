@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposal &amp; Donasi Isra Mi'raj 1448 H | Masjid Jami' Al-Falah</title>
+<meta name="description" content="Tabligh Akbar Isra Mi'raj, Jumat 1 Januari 2027. Lihat progres dana dan salurkan donasi.">
+<meta property="og:title" content="Donasi Isra Mi'raj 1448 H, Masjid Jami' Al-Falah">
+<meta property="og:description" content="Tabligh Akbar, Jumat 1 Januari 2027. Lihat progres dana dan salurkan donasi.">
+<meta name="theme-color" content="#092e22">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#181e1b;--muted:#545e58;--paper:#f7f4ec;--white:#fff;--deep:#092e22;--green:#124c38;--gold:#b8891d;--rule:#dcd6c8;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
@@ -19,8 +23,6 @@ p{margin-bottom:12px;max-width:66ch}
 .wrap{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,32px)}
 
 header{background:var(--deep);color:#fff;border-bottom:1px solid var(--gold);position:relative;overflow:hidden}
-header svg{position:absolute;right:-40px;bottom:-2px;height:105%;color:var(--gold);opacity:.2;pointer-events:none}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:end;padding-top:clamp(36px,7vw,84px);padding-bottom:clamp(28px,5vw,56px);position:relative}
 h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:8px 0 14px}
 .soft{color:#c9ddd3}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #ffffff30;margin:6px 0 16px}
@@ -46,13 +48,6 @@ section{scroll-margin-top:60px}
 .track{height:6px;background:var(--rule)}
 #fill{height:100%;width:0;background:var(--green);transition:width .7s}
 .note{background:#fbf3dc;border-left:2px solid var(--gold);padding:10px 14px;margin:12px 0;font-weight:600;font-size:.92rem}
-.marq{overflow:hidden;margin:16px 0;border-block:1px solid var(--rule);padding:9px 0;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-#run{display:flex;width:max-content;animation:run 30s linear infinite}
-.marq:hover #run,.marq.stop #run{animation-play-state:paused}
-.set{display:flex}
-.set span{white-space:nowrap;margin-right:32px}
-.set b{color:var(--green);margin-left:8px}
-@keyframes run{to{transform:translateX(-50%)}}
 
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{font:700 .94rem var(--sans);padding:11px 18px;border:1px solid var(--deep);border-radius:2px;background:var(--deep);color:#fff;text-decoration:none;text-align:center;cursor:pointer}
@@ -96,13 +91,51 @@ footer{background:var(--deep);color:#c9ddd3;text-align:center;padding:26px 16px;
 .motion .rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
 .motion .rv.in{opacity:1;transform:none}
 
-@media(max-width:820px){.hero,.stage,.ed,.dalil{grid-template-columns:1fr}.hero{gap:20px}.dalil figure{border-left:0;border-top:1px solid var(--rule)}header svg{opacity:.1}}
+.hero .btn{background:#e4c479;border-color:#e4c479;color:var(--deep)}
+.hero .btn.alt{background:none;color:#fff;border-color:#fff6}
+.dalil figcaption{color:#7d5b0f}
+.sync{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.88rem;color:var(--muted)}
+.link{background:none;border:0;color:var(--green);font:700 .88rem var(--sans);text-decoration:underline;cursor:pointer}
+.steps{padding-left:20px;margin-bottom:16px}
+.form{margin:24px 0 8px;border-top:1px solid var(--rule)}
+.form label{display:block;margin:10px 0 4px;font-weight:600}
+.form .check{display:flex;gap:8px;align-items:center;font-weight:400}
+.check input{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{font:600 .95rem var(--sans);padding:9px 14px;border:1px solid var(--rule);background:var(--white);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff}
+.rab i{display:block;height:3px;background:var(--gold);margin-top:6px}
+nav a[aria-current]{border-bottom:2px solid var(--deep)}
+.dock{display:none}
+@media(max-width:820px){.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:10;background:var(--paper);border-top:1px solid var(--rule);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}body{padding-bottom:76px}#toast{bottom:90px}}
+header{background:linear-gradient(#04150f,#124c38);border:0}
+.hero{text-align:center;padding-top:40px;display:flex;flex-direction:column;align-items:center}
+.hero p{margin-inline:auto}.hero h1{max-width:18ch}
+.hero .btns{justify-content:center;margin-bottom:22px}
+.fund{width:100%;max-width:560px;margin-top:12px}
+.fund .big{display:block;font:700 clamp(2.6rem,9vw,4rem)/1.1 var(--serif);color:#f0d48a}
+.fund .track{background:#ffffff26;margin:10px 0}.fund #fill{background:#f0d48a}
+.fund .note{color:var(--ink)}
+.hero .cdbox{width:100%;max-width:420px}
+.skybox{position:relative;height:clamp(170px,26vw,260px);max-width:1080px;margin:auto}
+.skybox::after{content:"";position:absolute;right:9%;top:6%;width:34px;height:34px;border-radius:50%;box-shadow:-9px 7px 0 #f7f4ec;pointer-events:none}
+.star{position:absolute;width:32px;height:32px;margin:-16px;border:0;background:none;cursor:pointer;animation:glow 4s ease-in-out infinite;z-index:1}
+.star::before{content:"";position:absolute;inset:8px;background:#f0d48a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.star.on::before{inset:3px;background:#fff}
+@keyframes glow{50%{opacity:.55}}
+.starinfo{min-height:2em;text-align:center;color:#f0d48a;font-weight:600;padding:0 16px}
+.mosque{display:block;width:100%;height:110px;overflow:visible;fill:var(--paper);margin-bottom:-1px}
+.fold{display:block;border-top:1px solid var(--rule);padding-block:18px}
+.fold summary{cursor:pointer;font:700 1.45rem var(--serif);color:var(--deep);padding:6px 0}
+.fold>div{padding-top:12px;max-width:760px}
+select{width:100%;font:1rem var(--sans);padding:9px 12px;border:1px solid var(--rule);background:var(--paper)}
+@media(max-width:820px){.hero,.stage,.ed,.dalil{grid-template-columns:1fr}.hero{gap:20px}.dalil figure{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:480px){.kpi{grid-template-columns:1fr 1fr}.kpi div:first-child{grid-column:1/-1}.btns .btn{width:100%}.sign{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#run{animation:none}.marq{overflow-x:auto}.dup{display:none}#fill,#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.star{animation:none}#fill,#toast{transition:none}}
 @media print{
 @page{margin:14mm}
 body{background:#fff;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-nav,header svg,.cdbox,.marq,.btns,.btn,input,#more,#toast,.doc{display:none!important}
+nav,.skybox,.mosque,.cdbox,.marq,.btns,.btn,input,#more,#toast,.doc,.dock,.form,.sync{display:none!important}
 header,footer{background:#fff;color:#000}
 .soft,.facts .full{color:#000}
 .hero,.stage,.ed{grid-template-columns:1fr;padding-block:14px;gap:10px}
@@ -111,7 +144,8 @@ header,footer{background:#fff;color:#000}
 #list{max-height:none;overflow:visible}
 #list li.x{display:flex}
 .motion .rv{opacity:1;transform:none}
-h2,h3{break-after:avoid}
+h2,h3,summary{break-after:avoid}
+.fund .big{color:#000}.starinfo{display:none}
 tr,li,figure,.rek,.sign{break-inside:avoid}
 }
 </style>
@@ -119,52 +153,61 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
 <body>
 
 <header>
-<svg viewBox="0 0 300 360" fill="none" stroke="currentColor" aria-hidden="true">
-<path d="M20 360V170C20 90 100 70 150 10c50 60 130 80 130 160v190M42 360V176c0-68 68-90 108-134 40 44 108 66 108 134v184M64 360V182c0-54 56-72 86-108 30 36 86 54 86 108v178"/>
-<path d="M120 150h60v60h-60zM150 138l42 42-42 42-42-42z"/>
-</svg>
 <div class="wrap hero">
- <div>
-  <p class="soft">Proposal dan donasi</p>
-  <h1>Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M</h1>
-  <p class="soft">Masjid Jami' Al-Falah, Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</p>
+ <p class="soft">Proposal dan donasi</p>
+ <h1>Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M</h1>
+ <p class="soft">Masjid Jami' Al-Falah, Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya<br>Jumat, 1 Januari 2027, 19.30 WIB, Halaman Masjid</p>
+ <div class="fund">
+  <div class="note" id="sample" role="alert" hidden></div>
+  <span class="soft">Total terkumpul</span><b class="big" id="total">Memuat…</b>
+  <span class="soft">dari target Rp12.100.000</span>
+  <div class="track" role="progressbar" aria-label="Progres dana" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+  <p><span id="pct">Menghitung…</span><br><span id="restLabel">Sisa Target</span> <b id="rest">…</b> | <b id="count">…</b> titipan tercatat</p>
+  <div class="note" id="surplus" hidden></div>
  </div>
- <div>
-  <div class="cdbox">
-   <p class="soft" id="cdLabel">Menuju Tabligh Akbar</p>
-   <div class="cd" id="cd"><div><b>--</b>Hari</div><div><b>--</b>Jam</div><div><b>--</b>Menit</div><div><b>--</b>Detik</div></div>
-  </div>
-  <div class="facts soft">
-   <div>Hari dan tanggal<b>Jumat, 1 Januari 2027</b></div>
-   <div>Waktu dan tempat<b>19.30 WIB, Halaman Masjid</b></div>
-   <div class="full">Target anggaran<b>Rp12.100.000</b></div>
-  </div>
- </div>
+ <div class="btns"><a class="btn" href="#donasi">Salurkan Donasi</a><button type="button" class="btn alt" id="ics">Simpan ke Kalender</button><button type="button" class="btn alt" id="share">Bagikan</button></div>
+ <div class="cdbox"><p class="soft" id="cdLabel">Menuju Tabligh Akbar</p><div class="cd" id="cd"><div><b>--</b>Hari</div><div><b>--</b>Jam</div><div><b>--</b>Menit</div><div><b>--</b>Detik</div></div></div>
 </div>
+<div class="skybox" id="sky"></div>
+<p class="starinfo" id="star" aria-live="polite">Menyalakan bintang…</p>
+<svg class="mosque" viewBox="0 0 600 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M-2000 96H2600V112H-2000zM180 96V70h30q0-20 22-26 22 6 22 26h6Q262 34 300 22q38 12 40 48h6q0-20 22-26 22 6 22 26h30v26zM160 96V34l8-18 8 18v62zM424 96V34l8-18 8 18v62zM298 8h4v16h-4z"/><circle cx="300" cy="7" r="4"/>
+</svg>
 </header>
 
 <nav>
- <div class="wrap"><a href="#progres">Progres</a><a href="#dalil">Dalil</a><a href="#permohonan">Permohonan</a><a href="#info">Proposal</a><a href="#panitia">Panitia</a><a href="#rab">Anggaran</a><a href="#donasi">Salurkan Donasi</a></div>
+ <div class="wrap"><a href="#progres">Muhsinin</a><a href="#dalil">Dalil</a><a href="#permohonan">Permohonan</a><a href="#info">Proposal</a><a href="#panitia">Panitia</a><a href="#rab">Anggaran</a><a href="#donasi">Salurkan Donasi</a></div>
  <div id="bar"></div>
 </nav>
 
 <main>
+<section id="donasi" class="wrap ed rv">
+ <h2>Penyaluran Donasi</h2>
+ <div>
+  <p>Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp agar tercatat oleh bendahara. WA juga buat konfirmasi kalo sudah transfer.</p>
+  <div class="rek">
+   <div>Bank BCA, Rekening Resmi Panitia<b class="no" id="rek">8830820851</b>a.n. <b>Ajat Sudrajat</b> (Bendahara)</div>
+   <button type="button" class="btn" id="copy">Salin Nomor</button>
+  </div>
+  <div class="form">
+   <h3>Konfirmasi donasi</h3>
+   <label for="how">Cara memberi</label><select id="how"><option value="tf">Sudah transfer</option><option value="tunai">Tunai</option></select>
+   <div class="chips" id="amounts"><button type="button" data-v="25000">Rp25.000</button><button type="button" data-v="50000">Rp50.000</button><button type="button" data-v="100000">Rp100.000</button><button type="button" data-v="200000">Rp200.000</button></div>
+   <label for="nom">Nominal (Rp), seikhlasnya</label><input id="nom" inputmode="numeric">
+   <label for="nama">Nama</label><input id="nama" autocomplete="name" placeholder="Kosongkan untuk Hamba Allah">
+   <label class="check"><input type="checkbox" id="anon">Jangan cantumkan nama saya</label>
+   <div class="btns"><button type="button" class="btn" id="send">Konfirmasi via WhatsApp</button></div>
+  </div>
+  <p>Bendahara (Ajat Sudrajat): 0857-7456-4164<br>Sie Danus (Sam sam Saepul): 0858-7188-1879, <a class="wa-s" href="https://wa.me/6285871881879" target="_blank" rel="noopener">tanya lewat WhatsApp</a></p>
+ </div>
+</section>
+
 <section id="progres" class="wrap stage rv">
  <div>
-  <h2>Progres Bersama Jamaah</h2>
-  <p>Setiap titipan, besar maupun kecil, sangat berarti bagi syiar Tabligh Akbar Isra Mi'raj 1448 H.</p>
+  <h2>Gotong Royong Jamaah</h2>
+  <p>Setiap titipan, besar maupun kecil, menyalakan satu bintang berukuran sama di langit halaman ini.</p>
   <div class="principle"><b>Prinsip Apresiasi Panitia</b><p>Transparansi ditampilkan melalui total dana masuk, sisa kebutuhan, dan nama muhsinin yang berkenan dicantumkan.</p></div>
-  <div class="note" id="sample" role="alert" hidden>Data terbaru gagal dimuat. Angka dan nama di bawah hanya CONTOH, bukan donasi asli. Silakan muat ulang halaman.</div>
-  <div class="kpi">
-   <div><span>Total Terkumpul</span><b id="total">Memuat…</b></div>
-   <div><span id="restLabel">Sisa Target</span><b id="rest">…</b></div>
-   <div><span>Muhsinin Tercatat</span><b id="count">…</b></div>
-  </div>
-  <div class="track"><div id="fill"></div></div>
-  <p id="pct">Menghitung progres…</p>
-  <div class="note" id="surplus" hidden></div>
-  <div class="marq" id="marq" aria-hidden="true"><div id="run"></div></div>
-  <div class="btns"><a class="btn" href="#donasi">Ikut Patungan Seikhlasnya</a><a class="btn alt wa-a" href="https://wa.me/6285774564164" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a></div>
+  <p class="sync"><span id="sync">Mengambil data…</span><button type="button" class="link" id="reload">Muat ulang</button></p>
  </div>
  <aside class="ledger">
   <h2>Daftar Muhsinin</h2>
@@ -183,7 +226,7 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
 </section>
 
 <div class="wrap doc">
- <div><b>Dokumen Proposal &amp; Rincian Anggaran Resmi</b><br><small>Jika di HP muncul pilihan akun Google atau tombol Oke saat pratinjau Google Drive, itu hal wajar dan aman.</small></div>
+ <div><b>Dokumen Proposal &amp; Rincian Anggaran Resmi</b></div>
  <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1Eqy63ZlaDY0KndvKGP2-QcgVE-rrsnTU/view?usp=sharing" target="_blank" rel="noopener">Pratinjau PDF</a><a class="btn alt" href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" download>Unduh PDF</a></div>
 </div>
 
@@ -206,8 +249,8 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
  </div>
 </section>
 
-<section id="panitia" class="wrap ed rv">
- <h2>Susunan Panitia</h2>
+<details id="panitia" class="wrap fold">
+ <summary>Susunan Panitia</summary>
  <div>
   <div class="scroll"><table>
    <tr><th>Jabatan<th>Nama
@@ -233,10 +276,10 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
    <tr><td>Transportasi / Sarana Prasarana<td>Ucung Saepulloh
   </table></div>
  </div>
-</section>
+</details>
 
-<section id="rab" class="wrap ed rv">
- <h2>Rencana Anggaran Biaya</h2>
+<details id="rab" class="wrap fold">
+ <summary>Rencana Anggaran Biaya: Rp12.100.000</summary>
  <div>
   <div class="scroll"><table class="rab">
    <tr><th>Rekapitulasi<th style="text-align:right">Jumlah
@@ -251,22 +294,12 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
   </table></div>
   <p><i>Terbilang: Dua belas juta seratus ribu rupiah.</i></p>
  </div>
-</section>
+</details>
 
-<section id="donasi" class="wrap ed rv">
- <h2>Penyaluran Donasi</h2>
- <div>
-  <p>Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung via WhatsApp agar tercatat oleh bendahara. WA juga buat konfirmasi kalo sudah transfer.</p>
-  <div class="rek">
-   <div>Bank BCA, Rekening Resmi Panitia<b class="no" id="rek">8830820851</b>a.n. <b>Ajat Sudrajat</b> (Bendahara)</div>
-   <button type="button" class="btn" id="copy">Salin Nomor</button>
-  </div>
-  <div class="btns"><a class="btn wa-a" href="https://wa.me/6285774564164" target="_blank" rel="noopener">Konfirmasi ke Bendahara (Ajat Sudrajat)</a><a class="btn alt wa-s" href="https://wa.me/6285871881879" target="_blank" rel="noopener">Info Sie Danus (Sam sam Saepul)</a></div>
- </div>
-</section>
 
-<section class="wrap ed rv">
- <h2>Lembar Pengesahan</h2>
+
+<details id="sah" class="wrap fold">
+ <summary>Lembar Pengesahan</summary>
  <div>
   <p>Sukamanah, 12 Desember 2026</p>
   <div class="sign">
@@ -275,10 +308,11 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
    <div>Mengetahui, Ketua DKM Al-Falah<b>Endang Rahmat</b></div>
   </div>
  </div>
-</section>
+</details>
 </main>
 
 <footer>Panitia Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H, Masjid Jami' Al-Falah<br>Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</footer>
+<div class="dock"><button type="button" class="btn alt" data-copy>Salin Rekening</button><a class="btn" href="#donasi">Salurkan Donasi</a></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -301,6 +335,7 @@ function tick() {
   if (d <= 0) {
     $("cdLabel").textContent = "Tabligh Akbar sedang atau telah berlangsung.";
     $("cd").hidden = true;
+    if (d < -144e5) $("cdLabel").textContent = "Jazakumullahu khairan atas dukungannya. Penggunaan dana dapat ditanyakan ke Bendahara.";
     return;
   }
   [d / 864e5, d / 36e5 % 24, d / 6e4 % 60, d / 1e3 % 60].forEach((v, i) =>
@@ -309,7 +344,7 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-/* Daftar nama, pencarian, dan ticker */
+/* Daftar nama, pencarian, dan bintang */
 let names = [];
 function drawList() {
   const q = $("q").value.trim().toLowerCase();
@@ -323,30 +358,35 @@ function drawList() {
 $("q").addEventListener("input", drawList);
 $("more").onclick = () => { $("list").classList.toggle("all"); drawList(); };
 
+let entries = [];
+const label = d => d.show && d.name ? `${d.name}, ${rp(d.amount)}` : "Satu titipan tanpa nama";
 function render(donors) {
+  entries = donors;
+  names = donors.filter(d => d.show && d.name);
   const total = donors.reduce((s, d) => s + d.amount, 0);
   const diff = TARGET_BUDGET - total;
   const pct = total / TARGET_BUDGET * 100;
-  names = donors.filter(d => d.show && d.name);
   $("total").textContent = rp(total);
   $("restLabel").textContent = diff < 0 ? "Kelebihan Dana" : "Sisa Target";
   $("rest").textContent = rp(Math.abs(diff));
-  $("count").textContent = donors.length + " Orang";
+  $("count").textContent = donors.length;
   $("fill").style.width = Math.min(100, pct) + "%";
+  $("fill").parentNode.setAttribute("aria-valuenow", Math.min(100, Math.floor(pct)));
   $("pct").textContent = Math.floor(pct) + "% dari target tercapai";
   $("surplus").hidden = diff > 0;
-  $("surplus").textContent = diff < 0
-    ? `Alhamdulillah, target terpenuhi. Kelebihan ${rp(-diff)} dialokasikan untuk kas masjid / kegiatan berikutnya.`
-    : "Alhamdulillah, target terpenuhi.";
+  $("surplus").textContent = diff < 0 ? `Alhamdulillah, target terpenuhi. Kelebihan ${rp(-diff)} dialokasikan untuk kas masjid / kegiatan berikutnya.` : "Alhamdulillah, target terpenuhi.";
+  $("sky").innerHTML = donors.map((d, i) =>
+    `<button type="button" class="star" data-i="${i}" aria-label="${esc(label(d))}" style="left:${4 + (i * .618034 + .07) % 1 * 90}%;top:${8 + (i * .754877 + .2) % 1 * 82}%;animation-delay:-${i % 7 * .6}s"></button>`).join("");
+  $("star").textContent = donors.length ? "Setiap bintang adalah satu titipan. Sentuh untuk melihat." : "Langit masih menunggu bintang pertama.";
   drawList();
-
-  $("marq").hidden = !names.length;
-  if (!names.length) return;
-  const repeat = Math.ceil(8 / names.length);
-  const chips = names.map(d => `<span>${esc(d.name)}<b>${rp(d.amount)}</b></span>`).join("");
-  $("run").innerHTML = Array.from({ length: repeat * 2 }, (_, i) => `<div class="set${i ? " dup" : ""}">${chips}</div>`).join("");
-  $("run").style.animationDuration = names.length * repeat * 4 + "s";
 }
+$("sky").onclick = e => {
+  const star = e.target.closest(".star");
+  if (!star) return;
+  $("sky").querySelectorAll(".on").forEach(b => b.classList.remove("on"));
+  star.classList.add("on");
+  $("star").textContent = label(entries[star.dataset.i]);
+};
 
 /* Ambil data Google Sheets. Kolom: Nama, Nominal, Catatan, Tampilkan (YA/TIDAK) */
 function parseCSV(text) {
@@ -368,27 +408,47 @@ function parseCSV(text) {
   rows[rows.length - 1].push(cell.trim());
   return rows;
 }
+const CACHE = "alfalah-donasi";
+const when = t => new Date(t).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+let shown = "";
+function show(data, info, warning) {
+  const key = JSON.stringify(data);
+  if (key !== shown) { shown = key; render(data); }
+  $("sync").textContent = info;
+  $("sample").hidden = !warning;
+  $("sample").textContent = warning;
+}
 async function load() {
+  const stop = new AbortController();
+  const limit = setTimeout(() => stop.abort(), 12000);
   try {
-    const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    render(parseCSV(await res.text()).slice(1).map(r => ({
-      name: r[0] || "",
-      amount: Number((r[1] || "").replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "")),
-      note: r[2] || "",
-      show: !["TIDAK", "NO"].includes((r[3] || "").toUpperCase())
-    })).filter(d => d.amount > 0));
+    const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now(), { signal: stop.signal });
+    const text = await res.text();
+    if (!res.ok || text.trim().startsWith("<")) throw new Error("Data bukan CSV");
+    const data = parseCSV(text).slice(1).map(r => {
+      const visible = !["TIDAK", "NO"].includes((r[3] || "").toUpperCase());
+      return {
+        name: visible ? r[0] || "" : "",
+        amount: Number((r[1] || "").replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "")),
+        note: visible ? r[2] || "" : "",
+        show: visible
+      };
+    }).filter(d => d.amount > 0);
+    show(data, "Diperiksa " + when(Date.now()), "");
+    try { localStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), data })); } catch {}
   } catch (e) {
     console.error(e);
-    $("sample").hidden = false;
-    render(SAMPLE_DONORS);
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(CACHE)); } catch {}
+    if (saved) show(saved.data, "Data per " + when(saved.at), "Data terbaru gagal dimuat. Menampilkan data terakhir yang tersimpan di perangkat ini.");
+    else show(SAMPLE_DONORS, "Data contoh", "Data gagal dimuat. Angka dan nama di bawah hanya CONTOH, bukan donasi asli.");
+  } finally {
+    clearTimeout(limit);
   }
 }
 load();
-
-/* Jeda ticker saat disentuh */
-["pointerdown", "pointerup", "pointercancel", "pointerleave"].forEach(type =>
-  $("marq").addEventListener(type, () => $("marq").classList.toggle("stop", type === "pointerdown")));
+setInterval(() => { if (!document.hidden) load(); }, 120000);
+$("reload").onclick = () => { $("sync").textContent = "Mengambil data…"; load(); };
 
 /* Salin rekening + toast */
 let timer;
@@ -398,14 +458,15 @@ function toast(msg) {
   clearTimeout(timer);
   timer = setTimeout(() => $("toast").classList.remove("on"), 2500);
 }
-$("copy").onclick = async () => {
+const copyRek = async () => {
   try {
     await navigator.clipboard.writeText($("rek").textContent);
     toast("Nomor rekening tersalin");
   } catch {
-    toast("Gagal menyalin. Tekan lama nomornya untuk menyalin.");
+    toast("Gagal menyalin. Nomor BCA: " + $("rek").textContent);
   }
 };
+document.querySelectorAll("#copy,[data-copy]").forEach(b => b.onclick = copyRek);
 
 /* Pesan WhatsApp */
 const event_ = "*Peringatan Isra Mi'raj 1448 H Masjid Jami' Al-Falah*";
@@ -434,7 +495,56 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 }
 
 /* Cetak: tampilkan semua nama */
-addEventListener("beforeprint", () => { $("q").value = ""; drawList(); });
+addEventListener("beforeprint", () => { $("q").value = ""; drawList(); document.querySelectorAll("details").forEach(d => d.open = true); });
+
+/* Form konfirmasi */
+const digits = () => Number($("nom").value.replace(/\D/g, ""));
+function setAmount(n) {
+  $("nom").value = n ? n.toLocaleString("id-ID") : "";
+  [...$("amounts").children].forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === n));
+}
+$("amounts").onclick = e => { if (e.target.dataset.v) setAmount(Number(e.target.dataset.v)); };
+$("nom").oninput = () => setAmount(digits());
+$("send").onclick = () => {
+  if (!digits()) { toast("Isi nominalnya dulu"); $("nom").focus(); return; }
+  const way = $("how").value === "tf" ? "Transfer BCA, bukti terlampir" : "Tunai, mohon info cara penyerahannya";
+  const msg = `Assalamu'alaikum Pak Ajat (Bendahara),\n\nSaya ingin mengonfirmasi donasi untuk ${event_}:\n• Nama Donatur: ${$("nama").value.trim() || "Hamba Allah"}\n• Nominal: ${rp(digits())}\n• Cara: ${way}${$("anon").checked ? "\n• Mohon nama saya tidak dicantumkan." : ""}\n\nWassalamu'alaikum.`;
+  location.href = "https://wa.me/6285774564164?text=" + encodeURIComponent(msg);
+};
+
+/* Kalender dan bagikan */
+$("ics").onclick = () => {
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Al-Falah//Isra Miraj//ID", "BEGIN:VEVENT", "UID:isramiraj-1448@alfalah", "DTSTAMP:20261221T000000Z", "DTSTART:20270101T123000Z", "DURATION:PT3H", "SUMMARY:Tabligh Akbar Isra Mi'raj 1448 H", "LOCATION:Halaman Masjid Jami' Al-Falah\\, Kp. Sukamanah", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "isra-miraj-1448.ics";
+  a.click();
+};
+$("share").onclick = () => {
+  const data = { title: document.title, text: "Mari dukung Tabligh Akbar Isra Mi'raj di Masjid Jami' Al-Falah.", url: location.href };
+  if (navigator.share) navigator.share(data).catch(() => {});
+  else location.href = "https://wa.me/?text=" + encodeURIComponent(data.text + " " + data.url);
+};
+
+/* Porsi anggaran dan penanda menu aktif */
+document.querySelectorAll(".rab tr").forEach((tr, i, all) => {
+  if (!i || i === all.length - 1) return;
+  const share = Number(tr.cells[1].textContent.replace(/\D/g, "")) / TARGET_BUDGET * 100;
+  tr.cells[0].insertAdjacentHTML("beforeend", `<i style="width:${share}%"></i>`);
+});
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main > [id]").forEach(el => spy.observe(el));
+}
+
+/* Buka bagian terlipat saat menunya dipilih */
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => {
+  const target = document.getElementById(a.hash.slice(1));
+  if (target && target.tagName === "DETAILS") target.open = true;
+}));
 </script>
 </body>
 </html>
