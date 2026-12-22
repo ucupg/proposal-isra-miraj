@@ -198,7 +198,7 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
   <div class="form">
    <h3>Konfirmasi donasi</h3>
    <label for="how">Cara memberi</label><select id="how"><option value="tf">Sudah transfer</option><option value="tunai">Tunai</option></select>
-   <div class="chips" id="amounts"><button type="button" data-v="25000">Rp25.000</button><button type="button" data-v="50000">Rp50.000</button><button type="button" data-v="100000">Rp100.000</button><button type="button" data-v="200000">Rp200.000</button></div>
+   <div class="chips" id="amounts"><button type="button" data-v="50000">Rp50.000</button><button type="button" data-v="100000">Rp100.000</button><button type="button" data-v="250000">Rp250.000</button><button type="button" data-v="500000">Rp500.000</button></div>
    <label for="nom">Nominal (Rp), seikhlasnya</label><input id="nom" inputmode="numeric">
    <label for="nama">Nama</label><input id="nama" autocomplete="name" placeholder="Kosongkan untuk Hamba Allah">
    <label class="check"><input type="checkbox" id="anon">Jangan cantumkan nama saya</label>
@@ -217,7 +217,7 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
  </div>
  <aside class="ledger">
   <h2 id="ledgerTitle">Daftar Muhsinin</h2>
-  <input id="q" type="search" placeholder="Cari nama" aria-label="Cari nama muhsinin">
+  <input id="q" type="search" placeholder="Cari nama (urut A sampai Z)" aria-label="Cari nama muhsinin">
   <ul id="list"></ul>
  </aside>
 </section>
@@ -368,7 +368,7 @@ let entries = [];
 const label = d => d.show && d.name ? `${d.name}, ${rp(d.amount)}` : "Satu titipan tanpa nama";
 function render(donors) {
   entries = donors;
-  names = donors.filter(d => d.show && d.name);
+  names = donors.filter(d => d.show && d.name).sort((a, b) => a.name.localeCompare(b.name, "id", { sensitivity: "base", numeric: true }));
   const total = donors.reduce((s, d) => s + d.amount, 0);
   const diff = TARGET_BUDGET - total;
   const pct = total / TARGET_BUDGET * 100;
