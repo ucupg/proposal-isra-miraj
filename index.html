@@ -128,6 +128,12 @@ header{background:linear-gradient(#04150f,#124c38);border:0}
 .fold{display:block;border-top:1px solid var(--rule);padding-block:18px}
 .fold summary{cursor:pointer;font:700 1.45rem var(--serif);color:var(--deep);padding:6px 0}
 .fold>div{padding-top:12px;max-width:760px}
+#ledgerTitle{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#list{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+dialog{border:1px solid var(--rule);background:var(--paper);width:min(560px,calc(100% - 24px));max-height:92vh;padding:16px;margin:auto}
+dialog::backdrop{background:#000b}
+dialog .btns{margin:0 0 12px}
+dialog img{display:block;width:100%;border:1px solid var(--rule);margin-bottom:12px}
 select{width:100%;font:1rem var(--sans);padding:9px 12px;border:1px solid var(--rule);background:var(--paper)}
 @media(max-width:820px){.hero,.stage,.ed,.dalil{grid-template-columns:1fr}.hero{gap:20px}.dalil figure{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:480px){.kpi{grid-template-columns:1fr 1fr}.kpi div:first-child{grid-column:1/-1}.btns .btn{width:100%}.sign{grid-template-columns:1fr}}
@@ -135,7 +141,7 @@ select{width:100%;font:1rem var(--sans);padding:9px 12px;border:1px solid var(--
 @media print{
 @page{margin:14mm}
 body{background:#fff;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-nav,.skybox,.mosque,.cdbox,.marq,.btns,.btn,input,#more,#toast,.doc,.dock,.form,.sync{display:none!important}
+dialog,nav,.skybox,.mosque,.cdbox,.marq,.btns,.btn,input,#more,#toast,.doc,.dock,.form,.sync{display:none!important}
 header,footer{background:#fff;color:#000}
 .soft,.facts .full{color:#000}
 .hero,.stage,.ed{grid-template-columns:1fr;padding-block:14px;gap:10px}
@@ -210,10 +216,9 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
   <p class="sync"><span id="sync">Mengambil data…</span><button type="button" class="link" id="reload">Muat ulang</button></p>
  </div>
  <aside class="ledger">
-  <h2>Daftar Muhsinin</h2>
+  <h2 id="ledgerTitle">Daftar Muhsinin</h2>
   <input id="q" type="search" placeholder="Cari nama" aria-label="Cari nama muhsinin">
   <ul id="list"></ul>
-  <div class="btns"><button type="button" class="btn alt" id="more" hidden></button></div>
  </aside>
 </section>
 
@@ -313,6 +318,10 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
 
 <footer>Panitia Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H, Masjid Jami' Al-Falah<br>Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</footer>
 <div class="dock"><button type="button" class="btn alt" data-copy>Salin Rekening</button><a class="btn" href="#donasi">Salurkan Donasi</a></div>
+<dialog id="pv" aria-label="Laporan terkini">
+ <div class="btns"><button type="button" class="btn" id="pvShare">Bagikan Laporan Terkini</button><button type="button" class="btn alt" id="pvSave">Simpan Gambar</button><button type="button" class="btn alt" id="pvClose">Tutup</button></div>
+ <div id="pvImgs"></div>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -350,13 +359,10 @@ function drawList() {
   const q = $("q").value.trim().toLowerCase();
   const found = names.filter(d => d.name.toLowerCase().includes(q));
   $("list").innerHTML = found.map((d, i) =>
-    `<li class="${!q && i >= 8 ? "x" : ""}"><div><b>${esc(d.name)}</b><small>${esc(d.note)}</small></div><b>${rp(d.amount)}</b></li>`
+    `<li><div><b>${esc(d.name)}</b><small>${esc(d.note)}</small></div><b>${rp(d.amount)}</b></li>`
   ).join("") || `<li>${q ? "Nama tidak ditemukan." : "Belum ada nama tercatat."}</li>`;
-  $("more").hidden = q !== "" || found.length <= 8;
-  $("more").textContent = $("list").classList.contains("all") ? "Tutup daftar" : `Lihat ${found.length - 8} nama lainnya`;
 }
 $("q").addEventListener("input", drawList);
-$("more").onclick = () => { $("list").classList.toggle("all"); drawList(); };
 
 let entries = [];
 const label = d => d.show && d.name ? `${d.name}, ${rp(d.amount)}` : "Satu titipan tanpa nama";
@@ -410,8 +416,11 @@ function parseCSV(text) {
 }
 const CACHE = "alfalah-donasi";
 const when = t => new Date(t).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
-let shown = "";
-function show(data, info, warning) {
+let wantReport = location.hash === "#laporan";
+let shown = "", isSample = false, dataAt = Date.now();
+function show(data, info, warning, at) {
+  isSample = info === "Data contoh";
+  dataAt = at || Date.now();
   const key = JSON.stringify(data);
   if (key !== shown) { shown = key; render(data); }
   $("sync").textContent = info;
@@ -440,10 +449,11 @@ async function load() {
     console.error(e);
     let saved;
     try { saved = JSON.parse(localStorage.getItem(CACHE)); } catch {}
-    if (saved) show(saved.data, "Data per " + when(saved.at), "Data terbaru gagal dimuat. Menampilkan data terakhir yang tersimpan di perangkat ini.");
+    if (saved) show(saved.data, "Data per " + when(saved.at), "Data terbaru gagal dimuat. Menampilkan data terakhir yang tersimpan di perangkat ini.", saved.at);
     else show(SAMPLE_DONORS, "Data contoh", "Data gagal dimuat. Angka dan nama di bawah hanya CONTOH, bukan donasi asli.");
   } finally {
     clearTimeout(limit);
+    if (wantReport) { wantReport = false; history.replaceState(null, "", location.pathname + location.search); openReport(); }
   }
 }
 load();
@@ -545,6 +555,133 @@ document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () =
   const target = document.getElementById(a.hash.slice(1));
   if (target && target.tagName === "DETAILS") target.open = true;
 }));
+
+/* Gambar laporan untuk grup WhatsApp */
+const SERIF = "'Cormorant Garamond',Georgia,serif", SANS = "'Source Sans 3',system-ui,sans-serif";
+const fit = (x, text, max) => {
+  if (x.measureText(text).width <= max) return text;
+  while (text.length > 1 && x.measureText(text + "…").width > max) text = text.slice(0, -1);
+  return text + "…";
+};
+function makePages() {
+  const W = 1080, P = 60, RW = W - 2 * P;
+  const rows = names.map(d => [d.name, d.amount, 1]);
+  const unnamed = entries.filter(d => !(d.show && d.name));
+  if (unnamed.length) rows.push([unnamed.length + " titipan tanpa nama", unnamed.reduce((s, d) => s + d.amount, 0), 0]);
+  const total = entries.reduce((s, d) => s + d.amount, 0), diff = TARGET_BUDGET - total, pct = total / TARGET_BUDGET * 100;
+  const chunks = [rows.slice(0, 8)];
+  for (let i = 8; i < rows.length; i += 15) chunks.push(rows.slice(i, i + 15));
+  return chunks.map((chunk, k) => {
+    const first = !k, last = k === chunks.length - 1, start = first ? 0 : 8 + (k - 1) * 15;
+    const head = first ? 300 : 140, top = head + (first ? 420 : 30);
+    const H = top + 56 + chunk.length * 64 + (last ? 214 : 0) + 24 + 170;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const t = (str, px, py, font, color, align = "left") => { x.font = font; x.fillStyle = color; x.textAlign = align; x.fillText(str, px, py); };
+    x.fillStyle = "#f7f4ec"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#092e22"; x.fillRect(0, 0, W, head);
+    x.strokeStyle = "rgba(228,196,121,.25)"; x.lineWidth = 3;
+    const r = first ? 95 : 45;
+    [0, Math.PI / 4].forEach(a => { x.save(); x.translate(W - 170, head / 2); x.rotate(a); x.strokeRect(-r, -r, 2 * r, 2 * r); x.restore(); });
+    x.beginPath(); x.arc(W - 170, head / 2, r * .62, 0, 7); x.stroke();
+    x.fillStyle = "#e4c479"; x.fillRect(0, head, W, 5);
+    t("LAPORAN PENERIMAAN DONASI", P, first ? 78 : 56, `700 24px ${SANS}`, "#e4c479");
+    t(first ? "Peringatan Isra Mi'raj 1448 H" : "Isra Mi'raj 1448 H", P, first ? 150 : 106, `700 ${first ? 58 : 44}px ${SERIF}`, "#fff");
+    if (first) {
+      t("Masjid Jami' Al-Falah", P, 202, `600 30px ${SANS}`, "#fff");
+      t("Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya", P, 244, `400 24px ${SANS}`, "#c9ddd3");
+      const y = head + 5, cw = (RW - 40) / 3;
+      t("Data per " + when(dataAt), P, y + 52, `400 24px ${SANS}`, "#545e58");
+      [["TOTAL TERKUMPUL", rp(total), "#092e22"], ["TARGET ANGGARAN", rp(TARGET_BUDGET), "#181e1b"], [diff < 0 ? "KELEBIHAN DANA" : "SISA TARGET", rp(Math.abs(diff)), "#7d5b0f"]].forEach(([l, v, col], i) => {
+        const bx = P + i * (cw + 20);
+        x.fillStyle = "#fff"; x.fillRect(bx, y + 80, cw, 150);
+        x.strokeStyle = "#dcd6c8"; x.lineWidth = 2; x.strokeRect(bx, y + 80, cw, 150);
+        x.fillStyle = "#b8891d"; x.fillRect(bx, y + 80, cw, 5);
+        t(l, bx + 22, y + 130, `700 20px ${SANS}`, "#545e58");
+        t(v, bx + 22, y + 190, `700 40px ${SERIF}`, col);
+      });
+      t(`Progres ${Math.floor(pct)}% dari target`, P, y + 285, `600 26px ${SANS}`, "#181e1b");
+      t(entries.length + " titipan tercatat", W - P, y + 285, `600 26px ${SANS}`, "#181e1b", "right");
+      x.fillStyle = "#dcd6c8"; x.fillRect(P, y + 303, RW, 14);
+      x.fillStyle = "#124c38"; x.fillRect(P, y + 303, RW * Math.min(1, pct / 100), 14);
+      t("Rincian Muhsinin", P, y + 385, `700 42px ${SERIF}`, "#092e22");
+    }
+    x.fillStyle = "#e5efe9"; x.fillRect(P, top, RW, 56);
+    t("NO", P + 20, top + 36, `700 20px ${SANS}`, "#124c38");
+    t("NAMA MUHSININ", P + 100, top + 36, `700 20px ${SANS}`, "#124c38");
+    t("NOMINAL", W - P - 20, top + 36, `700 20px ${SANS}`, "#124c38", "right");
+    chunk.forEach(([name, amt, named], j) => {
+      const ry = top + 56 + j * 64, f = named ? `600 30px ${SANS}` : `italic 400 30px ${SANS}`;
+      x.fillStyle = j % 2 ? "#f7f4ec" : "#fff"; x.fillRect(P, ry, RW, 64);
+      x.fillStyle = "#dcd6c8"; x.fillRect(P, ry + 62, RW, 2);
+      if (named) t(String(start + j + 1), P + 20, ry + 42, `400 26px ${SANS}`, "#545e58");
+      x.font = f;
+      t(fit(x, name, RW - 380), P + 100, ry + 42, f, "#181e1b");
+      t(rp(amt), W - P - 20, ry + 42, `700 30px ${SANS}`, "#124c38", "right");
+    });
+    if (last) {
+      const ey = top + 56 + chunk.length * 64;
+      x.fillStyle = "#092e22"; x.fillRect(P, ey, RW, 84);
+      t("TOTAL TERKUMPUL", P + 20, ey + 53, `700 24px ${SANS}`, "#e4c479");
+      t(rp(total), W - P - 20, ey + 57, `700 44px ${SERIF}`, "#e4c479", "right");
+      t("Jazakumullahu khairan, semoga Allah membalas setiap kebaikan.", W / 2, ey + 164, `italic 600 28px ${SERIF}`, "#545e58", "center");
+    }
+    x.fillStyle = "#092e22"; x.fillRect(0, H - 170, W, 170);
+    x.fillStyle = "#e4c479"; x.fillRect(0, H - 170, W, 4);
+    t("Donasi: Bank BCA 8830820851 a.n. Ajat Sudrajat (Bendahara)", P, H - 100, `700 28px ${SANS}`, "#e4c479");
+    t("Konfirmasi via WhatsApp: 0857-7456-4164", P, H - 56, `400 26px ${SANS}`, "#c9ddd3");
+    t(`Halaman ${k + 1}/${chunks.length}`, W - P, H - 56, `400 26px ${SANS}`, "#c9ddd3", "right");
+    return c;
+  });
+}
+let imgFiles = [];
+const caption = () => `Laporan donasi Isra Mi'raj 1448 H, Masjid Jami' Al-Falah.\nTerkumpul ${$("total").textContent} dari ${rp(TARGET_BUDGET)}.\nDonasi: BCA 8830820851 a.n. Ajat Sudrajat (Bendahara).` + (location.protocol.startsWith("http") ? "\n" + location.href : "");
+let busy = false;
+async function openReport() {
+  if (isSample) return toast("Data contoh tidak bisa dijadikan laporan");
+  if (!entries.length) return toast("Belum ada donasi untuk dilaporkan");
+  if (busy) return;
+  busy = true;
+  try {
+    await Promise.all([document.fonts.load(`700 40px ${SERIF}`), document.fonts.load(`600 30px ${SANS}`)]).catch(() => {});
+    imgFiles = await Promise.all(makePages().map(async (c, i) =>
+      new File([await new Promise(r => c.toBlob(r, "image/png"))], `laporan-donasi-${i + 1}.png`, { type: "image/png" })));
+    $("pvImgs").replaceChildren(...imgFiles.map((f, i) => Object.assign(new Image(), { src: URL.createObjectURL(f), alt: `Laporan donasi halaman ${i + 1}` })));
+    $("pv").showModal();
+  } catch (e) {
+    console.error(e);
+    toast("Gagal membuat gambar");
+  }
+  busy = false;
+}
+function saveAll() {
+  imgFiles.forEach((f, i) => setTimeout(() => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+  }, i * 500));
+  toast("Gambar tersimpan. Buka WhatsApp, lalu kirim dari galeri ke grup.");
+}
+$("pvShare").onclick = async () => {
+  try {
+    if (navigator.canShare && navigator.canShare({ files: imgFiles })) { await navigator.share({ files: imgFiles, text: caption() }); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  saveAll();
+};
+$("pvSave").onclick = saveAll;
+let taps = [];
+$("ledgerTitle").addEventListener("click", () => {
+  const now = Date.now();
+  taps = taps.filter(t => now - t < 1500).concat(now);
+  if (taps.length >= 3) { taps = []; openReport(); }
+});
+addEventListener("hashchange", () => {
+  if (location.hash !== "#laporan") return;
+  history.replaceState(null, "", location.pathname + location.search);
+  openReport();
+});
+$("pvClose").onclick = () => $("pv").close();
+$("pv").onclick = e => { if (e.target === $("pv")) $("pv").close(); };
 </script>
 </body>
 </html>
