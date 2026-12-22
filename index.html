@@ -217,7 +217,7 @@ tr,li,figure,.rek,.sign{break-inside:avoid}
  </div>
  <aside class="ledger">
   <h2 id="ledgerTitle">Daftar Muhsinin</h2>
-  <input id="q" type="search" placeholder="Cari nama (urut A sampai Z)" aria-label="Cari nama muhsinin">
+  <input id="q" type="search" placeholder="Cari nama (urut terbesar ke terkecil)" aria-label="Cari nama muhsinin">
   <ul id="list"></ul>
  </aside>
 </section>
@@ -368,7 +368,7 @@ let entries = [];
 const label = d => d.show && d.name ? `${d.name}, ${rp(d.amount)}` : "Satu titipan tanpa nama";
 function render(donors) {
   entries = donors;
-  names = donors.filter(d => d.show && d.name).sort((a, b) => a.name.localeCompare(b.name, "id", { sensitivity: "base", numeric: true }));
+  names = donors.filter(d => d.show && d.name).sort((a, b) => b.amount - a.amount);
   const total = donors.reduce((s, d) => s + d.amount, 0);
   const diff = TARGET_BUDGET - total;
   const pct = total / TARGET_BUDGET * 100;
