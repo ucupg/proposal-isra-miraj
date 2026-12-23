@@ -1202,13 +1202,37 @@ async function drawInvitationCanvas() {
   return c;
 }
 
-let invCanvas = null, invTimer = null;
+let invCanvas = null, invTimer = null, cachedInvPdf = null, cachedInvPng = null;
+
+const slug = s => (s || "Tamu").trim().replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "Tamu";
+
+function buildCachedInvFiles() {
+  if (!invCanvas) return;
+  const fname = `Undangan_Isra_Miraj_${slug($("invName").value)}`;
+  try {
+    const pngBlob = dataUrlToBlobSync(invCanvas.toDataURL("image/png"));
+    cachedInvPng = new File([pngBlob], fname + ".png", { type: "image/png" });
+  } catch { cachedInvPng = null; }
+  try {
+    if (window.jspdf && window.jspdf.jsPDF) {
+      const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      pdf.addImage(invCanvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
+      const pdfBlob = pdf.output("blob");
+      cachedInvPdf = new File([pdfBlob], fname + ".pdf", { type: "application/pdf" });
+    } else {
+      cachedInvPdf = cachedInvPng;
+    }
+  } catch { cachedInvPdf = cachedInvPng; }
+}
+
 async function refreshInvPreview() {
   try {
     invCanvas = await drawInvitationCanvas();
     $("invPreview").src = invCanvas.toDataURL("image/png");
+    buildCachedInvFiles();
   } catch (e) { console.error(e); toast("Gagal membuat pratinjau undangan"); }
 }
+
 function openInvitation() {
   $("invDlg").showModal();
   refreshInvPreview();
@@ -1219,19 +1243,13 @@ function openInvitation() {
     invTimer = setTimeout(refreshInvPreview, 180);
   })
 );
-const slug = s => (s || "Tamu").trim().replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "Tamu";
+
 async function buildInvPdfFile() {
   if (!invCanvas) invCanvas = await drawInvitationCanvas();
-  const fname = `Undangan_Isra_Miraj_${slug($("invName").value)}`;
-  if (window.jspdf && window.jspdf.jsPDF) {
-    const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    pdf.addImage(invCanvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 210, 297);
-    const blob = pdf.output("blob");
-    return new File([blob], fname + ".pdf", { type: "application/pdf" });
-  }
-  const blob = await new Promise(r => invCanvas.toBlob(r, "image/png"));
-  return new File([blob], fname + ".png", { type: "image/png" });
+  buildCachedInvFiles();
+  return cachedInvPdf || cachedInvPng;
 }
+
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1263,25 +1281,51 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.`;
 
 $("invPdf").onclick = async () => {
   try {
-    const file = await buildInvPdfFile();
+    const file = cachedInvPdf || await buildInvPdfFile();
+    if (!file) return toast("Gagal membuat PDF undangan");
     downloadBlob(file, file.name);
     toast("Undangan berhasil diunduh");
   } catch (e) { console.error(e); toast("Gagal membuat PDF undangan"); }
 };
-$("invShare").onclick = async () => {
-  try {
-    const file = await buildInvPdfFile();
-    const text = getInvCaption();
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text });
+
+$("invShare").onclick = () => {
+  const text = getInvCaption();
+  const pdfFile = cachedInvPdf;
+  const pngFile = cachedInvPng;
+
+  const fallbackDownloadAndWa = fileToSave => {
+    if (fileToSave) downloadBlob(fileToSave, fileToSave.name);
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    toast("File undangan diunduh & WhatsApp dibuka");
+  };
+
+  if (!pdfFile && !pngFile) {
+    refreshInvPreview().then(() => fallbackDownloadAndWa(cachedInvPdf || cachedInvPng));
+    return;
+  }
+
+  // Panggil navigator.share LANGSUNG sinkron (tanpa await sebelumnya) agar tidak diblokir HP/Safari
+  if (navigator.share) {
+    if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+      navigator.share({ files: [pdfFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+        .catch(err => {
+          if (err && err.name === "AbortError") return;
+          if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+            navigator.share({ files: [pngFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+              .catch(e2 => { if (!e2 || e2.name !== "AbortError") fallbackDownloadAndWa(pdfFile || pngFile); });
+          } else {
+            fallbackDownloadAndWa(pdfFile || pngFile);
+          }
+        });
       return;
     }
-    downloadBlob(file, file.name);
-    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
-    toast("PDF diunduh & WhatsApp dibuka");
-  } catch (e) {
-    if (e && e.name !== "AbortError") toast("Gagal membagikan file");
+    if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+      navigator.share({ files: [pngFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+        .catch(err => { if (!err || err.name !== "AbortError") fallbackDownloadAndWa(pdfFile || pngFile); });
+      return;
+    }
   }
+  fallbackDownloadAndWa(pdfFile || pngFile);
 };
 
 let heroTaps = [];
