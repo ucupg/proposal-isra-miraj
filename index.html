@@ -11,345 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer>
-/* ===== PAMFLET RESMI ===== */
-const PAMFLET_CAPTION =
-  "Assalamu'alaikum Wr. Wb.\n\n" +
-  "Mari hadir dan ramaikan *TABLIGH AKBAR & PERINGATAN ISRA MI'RAJ NABI MUHAMMAD SAW 1448 H / 2027 M*\n\n" +
-  "Tema: _\"Menjadikan Salat sebagai Mi'raj Harian di Tengah Zaman yang Riuh.\"_\n" +
-  "Penceramah Utama: *KH. Asep Marfu*\n\n" +
-  "Hari/Tanggal: *Jumat, 1 Januari 2027*\n" +
-  "Waktu: *19.30 WIB (Acara Inti 21.05 WIB) s.d. Selesai*\n" +
-  "Tempat: *Halaman Masjid Jami' Al-Falah* (Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya)\n\n" +
-  "Terbuka untuk umum (Muslimin & Muslimat).\n" +
-  "Info lengkap, jadwal, dan donasi:\nhttps://ucupg.github.io/proposal-isra-miraj/";
-
-const dataUrlToBlob = async url => (await fetch(url)).blob();
-
-$("pamDownload").addEventListener("click", async () => {
-  try {
-    const blob = await dataUrlToBlob($("pamfletImg").src);
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "Pamflet_Isra_Miraj_1448H_Al_Falah.jpg";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    toast("Pamflet berhasil diunduh");
-  } catch { toast("Gagal mengunduh pamflet"); }
-});
-
-$("pamShare").addEventListener("click", async () => {
-  try {
-    const blob = await dataUrlToBlob($("pamfletImg").src);
-    const file = new File([blob], "Pamflet_Isra_Miraj_1448H_Al_Falah.jpg", { type: "image/jpeg" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Pamflet Isra Mi'raj 1448 H", text: PAMFLET_CAPTION });
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    window.open("https://wa.me/?text=" + encodeURIComponent(PAMFLET_CAPTION), "_blank", "noopener");
-    toast("Pamflet diunduh & WhatsApp dibuka");
-  } catch (e) {
-    if (e && e.name !== "AbortError") toast("Gunakan tombol Unduh untuk membagikan");
-  }
-});
-
-$("pamCaption").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(PAMFLET_CAPTION);
-    toast("Caption WhatsApp disalin");
-  } catch { toast("Gagal menyalin caption"); }
-});
-
-/* ===== TWIBBON INTERAKTIF (1080×1080) ===== */
-const twbCanvas = $("twibbonCanvas");
-const tctx = twbCanvas.getContext("2d");
-const twbState = { img: null, zoom: 1, x: 0, y: 0, dragging: false, lastX: 0, lastY: 0 };
-
-const TW_CAPTION =
-  "Saya siap hadir dan menyukseskan *Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M* — Tabligh Akbar bersama *KH. Asep Marfu*\n\n" +
-  "Jumat, 1 Januari 2027 • 19.30 WIB (Inti 21.05 WIB)\n" +
-  "Halaman Masjid Jami' Al-Falah, Kp. Sukamanah\n\n" +
-  "Pasang twibbon Anda di:\nhttps://ucupg.github.io/proposal-isra-miraj/#twibbon";
-
-function drawEightStar(c, cx, cy, ro, ri, fill) {
-  c.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4 - Math.PI / 2;
-    const r = i % 2 === 0 ? ro : ri;
-    c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-  }
-  c.closePath();
-  c.fillStyle = fill;
-  c.fill();
-}
-
-function drawTwibbon() {
-  const S = 1080, cx = 540, cy = 486, R = 376;
-  tctx.clearRect(0, 0, S, S);
-
-  // 1. Background emerald gradient
-  const bg = tctx.createRadialGradient(cx, cy - 60, 120, cx, cy, 760);
-  bg.addColorStop(0, "#13523c");
-  bg.addColorStop(0.55, "#083024");
-  bg.addColorStop(1, "#041811");
-  tctx.fillStyle = bg;
-  tctx.fillRect(0, 0, S, S);
-
-  // 2. Subtle outer double gold frame
-  tctx.strokeStyle = "rgba(228,196,121,0.45)";
-  tctx.lineWidth = 3;
-  tctx.strokeRect(28, 28, S - 56, S - 56);
-  tctx.strokeStyle = "rgba(228,196,121,0.22)";
-  tctx.lineWidth = 1.5;
-  tctx.strokeRect(42, 42, S - 84, S - 84);
-
-  // Corner diamond accents
-  [[28,28],[S-28,28],[28,S-28],[S-28,S-28]].forEach(([px, py]) => {
-    drawEightStar(tctx, px, py, 14, 6, "#e4c479");
-  });
-
-  // 3. Decorative subtle geometric arcs behind photo ring
-  tctx.save();
-  tctx.strokeStyle = "rgba(228,196,121,0.16)";
-  tctx.lineWidth = 2;
-  tctx.beginPath();
-  tctx.arc(cx, cy, R + 34, 0, Math.PI * 2);
-  tctx.stroke();
-  tctx.setLineDash([8, 12]);
-  tctx.beginPath();
-  tctx.arc(cx, cy, R + 50, 0, Math.PI * 2);
-  tctx.stroke();
-  tctx.restore();
-
-  // 4. Circular photo cutout
-  tctx.save();
-  tctx.beginPath();
-  tctx.arc(cx, cy, R, 0, Math.PI * 2);
-  tctx.closePath();
-  tctx.clip();
-
-  if (twbState.img) {
-    const im = twbState.img;
-    const baseScale = Math.max((R * 2) / im.width, (R * 2) / im.height);
-    const sc = baseScale * twbState.zoom;
-    const dw = im.width * sc, dh = im.height * sc;
-    tctx.drawImage(im, cx - dw / 2 + twbState.x, cy - dh / 2 + twbState.y, dw, dh);
-  } else {
-    const ph = tctx.createLinearGradient(0, cy - R, 0, cy + R);
-    ph.addColorStop(0, "#104533");
-    ph.addColorStop(1, "#072219");
-    tctx.fillStyle = ph;
-    tctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    // Clean minimal silhouette placeholder
-    tctx.fillStyle = "rgba(240,212,138,0.22)";
-    tctx.beginPath(); tctx.arc(cx, cy - 55, 86, 0, Math.PI * 2); tctx.fill();
-    tctx.beginPath(); tctx.ellipse(cx, cy + 165, 175, 155, 0, Math.PI, 0, false); tctx.fill();
-    tctx.font = "600 32px 'Source Sans 3',system-ui,sans-serif";
-    tctx.fillStyle = "rgba(248,247,242,0.82)";
-    tctx.textAlign = "center";
-    tctx.fillText("Pilih foto Anda", cx, cy + 250);
-  }
-  tctx.restore();
-
-  // 5. Crisp double gold ring around photo
-  const ringGrad = tctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-  ringGrad.addColorStop(0, "#f5dfa0");
-  ringGrad.addColorStop(0.5, "#b8891d");
-  ringGrad.addColorStop(1, "#f0d48a");
-  tctx.strokeStyle = ringGrad;
-  tctx.lineWidth = 14;
-  tctx.beginPath();
-  tctx.arc(cx, cy, R, 0, Math.PI * 2);
-  tctx.stroke();
-
-  tctx.strokeStyle = "rgba(248,247,242,0.65)";
-  tctx.lineWidth = 2;
-  tctx.beginPath();
-  tctx.arc(cx, cy, R + 13, 0, Math.PI * 2);
-  tctx.stroke();
-
-  // Side star ornaments on ring
-  drawEightStar(tctx, cx - R - 13, cy, 18, 7, "#f0d48a");
-  drawEightStar(tctx, cx + R + 13, cy, 18, 7, "#f0d48a");
-
-  // 6. Top elegant crest badge
-  const topW = 470, topH = 66, topX = cx - topW / 2, topY = 58;
-  tctx.fillStyle = "#08281d";
-  tctx.strokeStyle = "#e4c479";
-  tctx.lineWidth = 2.5;
-  tctx.beginPath();
-  tctx.roundRect(topX, topY, topW, topH, 33);
-  tctx.fill();
-  tctx.stroke();
-  tctx.textAlign = "center";
-  tctx.font = "700 28px 'Cormorant Garamond',Georgia,serif";
-  tctx.fillStyle = "#f4db98";
-  tctx.fillText("ISRA MI'RAJ 1448 H / 2027 M", cx, topY + 42);
-
-  // 7. Bottom sculpted banner
-  const banX = 76, banY = 826, banW = S - 152, banH = 186;
-  const bGrad = tctx.createLinearGradient(banX, banY, banX, banY + banH);
-  bGrad.addColorStop(0, "rgba(7,34,25,0.96)");
-  bGrad.addColorStop(1, "rgba(4,20,15,0.99)");
-  tctx.fillStyle = bGrad;
-  tctx.strokeStyle = "#e4c479";
-  tctx.lineWidth = 3;
-  tctx.beginPath();
-  tctx.roundRect(banX, banY, banW, banH, 24);
-  tctx.fill();
-  tctx.stroke();
-
-  // Inner top divider accent inside banner
-  tctx.strokeStyle = "rgba(228,196,121,0.35)";
-  tctx.lineWidth = 1.5;
-  tctx.beginPath();
-  tctx.moveTo(cx - 210, banY + 124);
-  tctx.lineTo(cx + 210, banY + 124);
-  tctx.stroke();
-
-  tctx.fillStyle = "#e4c479";
-  tctx.font = "700 22px 'Source Sans 3',system-ui,sans-serif";
-  tctx.fillText("TABLIGH AKBAR & PERINGATAN", cx, banY + 42);
-
-  tctx.fillStyle = "#ffffff";
-  tctx.font = "700 46px 'Cormorant Garamond',Georgia,serif";
-  tctx.fillText("Masjid Jami' Al-Falah", cx, banY + 94);
-
-  tctx.fillStyle = "#d6e0da";
-  tctx.font = "600 25px 'Source Sans 3',system-ui,sans-serif";
-  tctx.fillText("Jumat, 1 Januari 2027  •  19.30 WIB  •  Kp. Sukamanah", cx, banY + 160);
-
-  // 8. Optional user name gold ribbon badge overlapping top edge of bottom banner
-  const uName = $("twbName").value.trim();
-  if (uName) {
-    tctx.font = "700 26px 'Source Sans 3',system-ui,sans-serif";
-    const nw = Math.min(720, Math.max(260, tctx.measureText(uName).width + 64));
-    const nh = 50, nx = cx - nw / 2, ny = banY - 27;
-    const pGrad = tctx.createLinearGradient(nx, ny, nx + nw, ny);
-    pGrad.addColorStop(0, "#d4a946");
-    pGrad.addColorStop(0.5, "#f5dfa0");
-    pGrad.addColorStop(1, "#d4a946");
-    tctx.fillStyle = pGrad;
-    tctx.beginPath();
-    tctx.roundRect(nx, ny, nw, nh, 25);
-    tctx.fill();
-    tctx.fillStyle = "#081e18";
-    tctx.fillText(uName, cx, ny + 34, nw - 32);
-  }
-}
-
-$("twbPick").addEventListener("click", () => $("twbFile").click());
-$("twbFile").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const im = new Image();
-    im.onload = () => {
-      twbState.img = im;
-      twbState.zoom = 1;
-      twbState.x = 0;
-      twbState.y = 0;
-      $("twbZoom").value = "1";
-      drawTwibbon();
-      toast("Foto dimuat — geser untuk mengatur posisi");
-    };
-    im.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-});
-
-$("twbZoom").addEventListener("input", e => {
-  twbState.zoom = parseFloat(e.target.value) || 1;
-  drawTwibbon();
-});
-$("twbReset").addEventListener("click", () => {
-  twbState.zoom = 1; twbState.x = 0; twbState.y = 0;
-  $("twbZoom").value = "1";
-  drawTwibbon();
-});
-$("twbName").addEventListener("input", drawTwibbon);
-
-// Pointer drag (supports mouse & mobile touch seamlessly!)
-const getCanvasPos = e => {
-  const rect = twbCanvas.getBoundingClientRect();
-  const scale = twbCanvas.width / rect.width;
-  return { x: (e.clientX - rect.left) * scale, y: (e.clientY - rect.top) * scale };
-};
-twbCanvas.addEventListener("pointerdown", e => {
-  if (!twbState.img) return;
-  twbState.dragging = true;
-  const p = getCanvasPos(e);
-  twbState.lastX = p.x; twbState.lastY = p.y;
-  twbCanvas.setPointerCapture(e.pointerId);
-});
-twbCanvas.addEventListener("pointermove", e => {
-  if (!twbState.dragging || !twbState.img) return;
-  const p = getCanvasPos(e);
-  twbState.x += p.x - twbState.lastX;
-  twbState.y += p.y - twbState.lastY;
-  twbState.lastX = p.x; twbState.lastY = p.y;
-  drawTwibbon();
-});
-const endDrag = () => { twbState.dragging = false; };
-twbCanvas.addEventListener("pointerup", endDrag);
-twbCanvas.addEventListener("pointercancel", endDrag);
-
-$("twbDownload").addEventListener("click", () => {
-  drawTwibbon();
-  twbCanvas.toBlob(blob => {
-    if (!blob) return toast("Gagal membuat twibbon");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "Twibbon_Isra_Miraj_1448H_Al_Falah.png";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    toast("Twibbon PNG berhasil diunduh");
-  }, "image/png");
-});
-
-$("twbShare").addEventListener("click", () => {
-  drawTwibbon();
-  twbCanvas.toBlob(async blob => {
-    if (!blob) return toast("Gagal membuat twibbon");
-    const file = new File([blob], "Twibbon_Isra_Miraj_1448H_Al_Falah.png", { type: "image/png" });
-    try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Twibbon Isra Mi'raj 1448 H", text: TW_CAPTION });
-        return;
-      }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      window.open("https://wa.me/?text=" + encodeURIComponent(TW_CAPTION), "_blank", "noopener");
-      toast("Twibbon diunduh & WhatsApp dibuka");
-    } catch (e) {
-      if (e && e.name !== "AbortError") toast("Gunakan tombol Unduh untuk membagikan");
-    }
-  }, "image/png");
-});
-
-$("twbCaption").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(TW_CAPTION);
-    toast("Caption twibbon disalin");
-  } catch { toast("Gagal menyalin caption"); }
-});
-
-// Initial Twibbon render (re-draw once web fonts finish loading)
-drawTwibbon();
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(drawTwibbon);
-}
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
 :root{
   --ink:#181e1b;--muted:#525c56;--paper:#f7f4ec;--ivory:#fbf9f4;--white:#fff;
@@ -958,7 +620,7 @@ html,body{overflow-x:clip;width:100%}
       <div class="btns">
         <button type="button" class="btn" id="pamDownload">Unduh Pamflet</button>
         <button type="button" class="btn alt" id="pamShare">Bagikan ke WhatsApp</button>
-        <button type="button" class="btn alt" id="pamCaption">Salin Caption WA</button>
+        
       </div>
     </div>
   </div>
@@ -987,7 +649,7 @@ html,body{overflow-x:clip;width:100%}
       <div class="btns">
         <button type="button" class="btn" id="twbDownload">Unduh Twibbon (PNG)</button>
         <button type="button" class="btn alt" id="twbShare">Bagikan</button>
-        <button type="button" class="btn alt" id="twbCaption">Salin Caption</button>
+        
       </div>
     </div>
   </div>
@@ -1043,7 +705,7 @@ html,body{overflow-x:clip;width:100%}
   <div class="btns">
     <button type="button" class="btn" id="invPdf">Unduh PDF Resmi</button>
     <button type="button" class="btn alt" id="invShare">Bagikan File</button>
-    <button type="button" class="btn alt" id="invWaText">Salin Pengantar WA</button>
+    
   </div>
   <div class="inv-preview-wrap">
     <img id="invPreview" alt="Pratinjau surat undangan resmi">
@@ -1570,30 +1232,56 @@ async function buildInvPdfFile() {
   const blob = await new Promise(r => invCanvas.toBlob(r, "image/png"));
   return new File([blob], fname + ".png", { type: "image/png" });
 }
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 5000);
+}
+
+function getInvCaption() {
+  const guest = $("invName").value.trim() || "Bapak/Ibu/Saudara/i";
+  return `Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Dengan hormat, kami Panitia Peringatan Isra Mi'raj 1448 H / 2027 M Masjid Jami' Al-Falah mengundang *${guest}* untuk berkenan hadir dalam acara *Tabligh Akbar* bersama *KH. Asep Marfu* pada:
+
+Hari/Tanggal : Jumat, 1 Januari 2027
+Waktu : 19.30 WIB (bakda Isya) s.d. selesai (Acara inti 21.05 WIB)
+Tempat : Halaman Masjid Jami' Al-Falah, Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis
+
+Surat undangan resmi terlampir. Atas kehadiran dan doanya kami ucapkan terima kasih.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh.`;
+}
+
 $("invPdf").onclick = async () => {
   try {
     const file = await buildInvPdfFile();
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    downloadBlob(file, file.name);
     toast("Undangan berhasil diunduh");
   } catch (e) { console.error(e); toast("Gagal membuat PDF undangan"); }
 };
 $("invShare").onclick = async () => {
   try {
     const file = await buildInvPdfFile();
+    const text = getInvCaption();
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H" });
+      await navigator.share({ files: [file], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text });
       return;
     }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
-    toast("File terunduh. Silakan kirim lewat WhatsApp.");
-  } catch (e) { if (e.name !== "AbortError") toast("Gagal membagikan file"); }
-};
-$("invWaText").onclick = async () => {
-  const guest = $("invName").value.trim() || "Bapak/Ibu/Saudara/i";
-  const msg = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nDengan hormat, kami Panitia Peringatan Isra Mi'raj 1448 H / 2027 M Masjid Jami' Al-Falah mengundang *${guest}* untuk berkenan hadir dalam acara *Tabligh Akbar* bersama *KH. Asep Marfu* pada:\n\nHari/Tanggal : Jumat, 1 Januari 2027\nWaktu : 19.30 WIB (bakda Isya) s.d. selesai (Acara inti 21.05 WIB)\nTempat : Halaman Masjid Jami' Al-Falah, Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis\n\nSurat undangan resmi terlampir. Atas kehadiran dan doanya kami ucapkan terima kasih.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.`;
-  try { await navigator.clipboard.writeText(msg); toast("Teks pengantar WA tersalin"); }
-  catch { location.href = "https://wa.me/?text=" + encodeURIComponent(msg); }
+    downloadBlob(file, file.name);
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    toast("PDF diunduh & WhatsApp dibuka");
+  } catch (e) {
+    if (e && e.name !== "AbortError") toast("Gagal membagikan file");
+  }
 };
 
 let heroTaps = [];
@@ -1611,6 +1299,380 @@ addEventListener("hashchange", () => {
   if (location.hash === "#undangan") { history.replaceState(null, "", location.pathname + location.search); openInvitation(); }
 });
 if (location.hash === "#undangan") { history.replaceState(null, "", location.pathname + location.search); setTimeout(openInvitation, 250); }
+
+/* ===== HELPER BASE64 -> BLOB (TANPA FETCH) ===== */
+function dataUrlToBlobSync(dataUrl) {
+  const parts = dataUrl.split(",");
+  const mimeMatch = parts[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+  const bin = atob(parts[1]);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+/* ===== PAMFLET RESMI ===== */
+const PAMFLET_CAPTION =
+  "Assalamu'alaikum Wr. Wb.\n\n" +
+  "Mari hadir dan ramaikan *TABLIGH AKBAR & PERINGATAN ISRA MI'RAJ NABI MUHAMMAD SAW 1448 H / 2027 M*\n\n" +
+  "Tema: _\"Menjadikan Salat sebagai Mi'raj Harian di Tengah Zaman yang Riuh.\"_\n" +
+  "Penceramah Utama: *KH. Asep Marfu*\n\n" +
+  "Hari/Tanggal: *Jumat, 1 Januari 2027*\n" +
+  "Waktu: *19.30 WIB (Acara Inti 21.05 WIB) s.d. Selesai*\n" +
+  "Tempat: *Halaman Masjid Jami' Al-Falah* (Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya)\n\n" +
+  "Terbuka untuk umum (Muslimin & Muslimat).\n" +
+  "Info lengkap, jadwal, dan donasi:\nhttps://ucupg.github.io/proposal-isra-miraj/";
+
+$("pamDownload").addEventListener("click", () => {
+  try {
+    const blob = dataUrlToBlobSync($("pamfletImg").src);
+    downloadBlob(blob, "Pamflet_Isra_Miraj_1448H_Al_Falah.jpg");
+    toast("Pamflet berhasil diunduh");
+  } catch (e) { console.error(e); toast("Gagal mengunduh pamflet"); }
+});
+
+$("pamShare").addEventListener("click", async () => {
+  try {
+    const blob = dataUrlToBlobSync($("pamfletImg").src);
+    const file = new File([blob], "Pamflet_Isra_Miraj_1448H_Al_Falah.jpg", { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "Pamflet Isra Mi'raj 1448 H — Masjid Jami' Al-Falah",
+        text: PAMFLET_CAPTION
+      });
+      return;
+    }
+    downloadBlob(blob, file.name);
+    window.open("https://wa.me/?text=" + encodeURIComponent(PAMFLET_CAPTION), "_blank", "noopener");
+    toast("Pamflet diunduh & WhatsApp dibuka");
+  } catch (e) {
+    if (e && e.name !== "AbortError") toast("Gagal membagikan pamflet");
+  }
+});
+
+/* ===== TWIBBON INTERAKTIF (1080×1080, COMPAT SEMUA BROWSER) ===== */
+const twbCanvas = $("twibbonCanvas");
+const tctx = twbCanvas.getContext("2d");
+const twbState = { img: null, zoom: 1, x: 0, y: 0, dragging: false, lastX: 0, lastY: 0 };
+
+const TW_CAPTION =
+  "Saya siap hadir dan menyukseskan *Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H / 2027 M* — Tabligh Akbar bersama *KH. Asep Marfu*\n\n" +
+  "Jumat, 1 Januari 2027 • 19.30 WIB (Inti 21.05 WIB)\n" +
+  "Halaman Masjid Jami' Al-Falah, Kp. Sukamanah, Ds. Tanjungmekar\n\n" +
+  "Pasang twibbon Anda di:\nhttps://ucupg.github.io/proposal-isra-miraj/#twibbon";
+
+function rrPath(c, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + rad, y);
+  c.lineTo(x + w - rad, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + rad);
+  c.lineTo(x + w, y + h - rad);
+  c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  c.lineTo(x + rad, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - rad);
+  c.lineTo(x, y + rad);
+  c.quadraticCurveTo(x, y, x + rad, y);
+  c.closePath();
+}
+
+function drawStar8(c, cx, cy, ro, ri, fill) {
+  c.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4 - Math.PI / 2;
+    const r = i % 2 === 0 ? ro : ri;
+    if (i === 0) c.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    else c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+  }
+  c.closePath();
+  c.fillStyle = fill;
+  c.fill();
+}
+
+function drawTwibbon() {
+  const S = 1080, cx = 540, cy = 472, R = 326;
+  tctx.clearRect(0, 0, S, S);
+
+  // 1. Rich emerald night sky background
+  const bg = tctx.createRadialGradient(cx, 320, 80, cx, 540, 780);
+  bg.addColorStop(0, "#155c42");
+  bg.addColorStop(0.45, "#093426");
+  bg.addColorStop(1, "#03160f");
+  tctx.fillStyle = bg;
+  tctx.fillRect(0, 0, S, S);
+
+  // 2. Decorative night stars & crescent moon
+  const stars = [
+    [118,162,10],[182,218,6],[92,290,7],[162,360,5],
+    [958,150,9],[890,235,6],[978,310,8],[915,380,5],
+    [110,645,7],[970,635,8],[168,725,5],[910,720,6],
+    [255,108,5],[825,112,5]
+  ];
+  stars.forEach(([sx, sy, sr]) => drawStar8(tctx, sx, sy, sr, sr * 0.38, "rgba(244,219,152,0.72)"));
+
+  // Crescent moon top-right
+  tctx.save();
+  tctx.fillStyle = "#f4db98";
+  tctx.beginPath(); tctx.arc(938, 128, 34, 0, Math.PI * 2); tctx.fill();
+  tctx.fillStyle = "#082e21";
+  tctx.beginPath(); tctx.arc(954, 118, 30, 0, Math.PI * 2); tctx.fill();
+  tctx.restore();
+
+  // Subtle geometric mosque dome silhouette behind the ring edges
+  tctx.save();
+  tctx.fillStyle = "rgba(228,196,121,0.08)";
+  // Left minaret
+  tctx.fillRect(62, 560, 42, 340);
+  tctx.beginPath(); tctx.moveTo(56, 560); tctx.quadraticCurveTo(83, 470, 110, 560); tctx.fill();
+  // Right minaret
+  tctx.fillRect(976, 560, 42, 340);
+  tctx.beginPath(); tctx.moveTo(970, 560); tctx.quadraticCurveTo(997, 470, 1024, 560); tctx.fill();
+  tctx.restore();
+
+  // 3. Outer double gold border + corner stars
+  tctx.strokeStyle = "rgba(228,196,121,0.58)";
+  tctx.lineWidth = 4;
+  tctx.strokeRect(24, 24, S - 48, S - 48);
+  tctx.strokeStyle = "rgba(228,196,121,0.24)";
+  tctx.lineWidth = 2;
+  tctx.strokeRect(38, 38, S - 76, S - 76);
+  [[24,24],[S-24,24],[24,S-24],[S-24,S-24]].forEach(([px, py]) => drawStar8(tctx, px, py, 16, 6.5, "#f0d48a"));
+
+  // 4. Subtle concentric dashed orbit around photo ring
+  tctx.save();
+  tctx.strokeStyle = "rgba(228,196,121,0.22)";
+  tctx.lineWidth = 2;
+  tctx.beginPath(); tctx.arc(cx, cy, R + 28, 0, Math.PI * 2); tctx.stroke();
+  tctx.setLineDash([7, 11]);
+  tctx.beginPath(); tctx.arc(cx, cy, R + 44, 0, Math.PI * 2); tctx.stroke();
+  tctx.restore();
+
+  // 5. Circular photo cutout
+  tctx.save();
+  tctx.beginPath();
+  tctx.arc(cx, cy, R, 0, Math.PI * 2);
+  tctx.closePath();
+  tctx.clip();
+
+  if (twbState.img) {
+    const im = twbState.img;
+    const baseScale = Math.max((R * 2) / im.width, (R * 2) / im.height);
+    const sc = baseScale * twbState.zoom;
+    const dw = im.width * sc, dh = im.height * sc;
+    tctx.drawImage(im, cx - dw / 2 + twbState.x, cy - dh / 2 + twbState.y, dw, dh);
+  } else {
+    const ph = tctx.createLinearGradient(0, cy - R, 0, cy + R);
+    ph.addColorStop(0, "#124c38");
+    ph.addColorStop(1, "#062017");
+    tctx.fillStyle = ph;
+    tctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    tctx.fillStyle = "rgba(244,219,152,0.22)";
+    tctx.beginPath(); tctx.arc(cx, cy - 52, 74, 0, Math.PI * 2); tctx.fill();
+    tctx.beginPath(); tctx.ellipse(cx, cy + 148, 152, 134, 0, Math.PI, 0, false); tctx.fill();
+    tctx.font = "700 32px 'Source Sans 3',system-ui,sans-serif";
+    tctx.fillStyle = "rgba(248,247,242,0.88)";
+    tctx.textAlign = "center";
+    tctx.fillText("Ketuk 'Pilih Foto'", cx, cy + 216);
+    tctx.font = "600 22px 'Source Sans 3',system-ui,sans-serif";
+    tctx.fillStyle = "rgba(228,196,121,0.82)";
+    tctx.fillText("Area Foto Anda", cx, cy + 250);
+  }
+  tctx.restore();
+
+  // 6. Ornate double gold ring + side diamonds
+  const rg = tctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  rg.addColorStop(0, "#f8e6b0");
+  rg.addColorStop(0.5, "#b8891d");
+  rg.addColorStop(1, "#f0d48a");
+  tctx.strokeStyle = rg;
+  tctx.lineWidth = 14;
+  tctx.beginPath(); tctx.arc(cx, cy, R, 0, Math.PI * 2); tctx.stroke();
+
+  tctx.strokeStyle = "rgba(255,255,255,0.68)";
+  tctx.lineWidth = 2;
+  tctx.beginPath(); tctx.arc(cx, cy, R + 12, 0, Math.PI * 2); tctx.stroke();
+
+  drawStar8(tctx, cx - R - 12, cy, 20, 8, "#f4db98");
+  drawStar8(tctx, cx + R + 12, cy, 20, 8, "#f4db98");
+
+  // 7. Prominent TOP header banner
+  tctx.textAlign = "center";
+  tctx.fillStyle = "#e4c479";
+  tctx.font = "700 22px 'Source Sans 3',system-ui,sans-serif";
+  tctx.fillText("PERINGATAN", cx, 66);
+
+  tctx.fillStyle = "#ffffff";
+  tctx.font = "700 50px 'Cormorant Garamond',Georgia,serif";
+  tctx.fillText("ISRA MI'RAJ 1448 H / 2027 M", cx, 114);
+
+  // Thin gold divider beneath top header
+  tctx.strokeStyle = "rgba(228,196,121,0.55)";
+  tctx.lineWidth = 2;
+  tctx.beginPath(); tctx.moveTo(cx - 210, 128); tctx.lineTo(cx - 18, 128); tctx.stroke();
+  tctx.beginPath(); tctx.moveTo(cx + 18, 128); tctx.lineTo(cx + 210, 128); tctx.stroke();
+  drawStar8(tctx, cx, 128, 9, 4, "#f0d48a");
+
+  // 8. Prominent BOTTOM sculpted banner (always clearly states event & Kp. Sukamanah!)
+  const bx = 66, by = 782, bw = S - 132, bh = 236;
+  const bGrad = tctx.createLinearGradient(bx, by, bx, by + bh);
+  bGrad.addColorStop(0, "rgba(7,37,27,0.97)");
+  bGrad.addColorStop(1, "rgba(3,18,13,0.99)");
+  rrPath(tctx, bx, by, bw, bh, 26);
+  tctx.fillStyle = bGrad;
+  tctx.fill();
+  tctx.strokeStyle = "#e4c479";
+  tctx.lineWidth = 3.5;
+  tctx.stroke();
+
+  // Inner subtle border line
+  rrPath(tctx, bx + 10, by + 10, bw - 20, bh - 20, 18);
+  tctx.strokeStyle = "rgba(228,196,121,0.28)";
+  tctx.lineWidth = 1.5;
+  tctx.stroke();
+
+  tctx.fillStyle = "#f4db98";
+  tctx.font = "700 24px 'Source Sans 3',system-ui,sans-serif";
+  tctx.fillText("TABLIGH AKBAR  •  KH. ASEP MARFU", cx, by + 54);
+
+  tctx.fillStyle = "#ffffff";
+  tctx.font = "700 54px 'Cormorant Garamond',Georgia,serif";
+  tctx.fillText("Masjid Jami' Al-Falah", cx, by + 114);
+
+  tctx.fillStyle = "#f0d48a";
+  tctx.font = "700 28px 'Source Sans 3',system-ui,sans-serif";
+  tctx.fillText("Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis", cx, by + 158);
+
+  // Subtle line before date
+  tctx.strokeStyle = "rgba(228,196,121,0.32)";
+  tctx.lineWidth = 1.5;
+  tctx.beginPath(); tctx.moveTo(cx - 260, by + 177); tctx.lineTo(cx + 260, by + 177); tctx.stroke();
+
+  tctx.fillStyle = "#dcebe3";
+  tctx.font = "600 24px 'Source Sans 3',system-ui,sans-serif";
+  tctx.fillText("Jumat, 1 Januari 2027  •  19.30 WIB (Inti 21.05 WIB)", cx, by + 210);
+
+  // 9. Optional user name gold ribbon badge
+  const uName = $("twbName").value.trim();
+  if (uName) {
+    tctx.font = "700 26px 'Source Sans 3',system-ui,sans-serif";
+    const nw = Math.min(720, Math.max(260, tctx.measureText(uName).width + 64));
+    const nh = 50, nx = cx - nw / 2, ny = by - 28;
+    const pGrad = tctx.createLinearGradient(nx, ny, nx + nw, ny);
+    pGrad.addColorStop(0, "#cfa23d");
+    pGrad.addColorStop(0.5, "#f7e3a8");
+    pGrad.addColorStop(1, "#cfa23d");
+    rrPath(tctx, nx, ny, nw, nh, 25);
+    tctx.fillStyle = pGrad;
+    tctx.fill();
+    tctx.strokeStyle = "#08281d";
+    tctx.lineWidth = 2;
+    tctx.stroke();
+    tctx.fillStyle = "#081e18";
+    tctx.fillText(uName, cx, ny + 34, nw - 32);
+  }
+}
+
+$("twbPick").addEventListener("click", () => $("twbFile").click());
+$("twbFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      twbState.img = im;
+      twbState.zoom = 1;
+      twbState.x = 0;
+      twbState.y = 0;
+      $("twbZoom").value = "1";
+      drawTwibbon();
+      toast("Foto dimuat — geser untuk mengatur posisi");
+    };
+    im.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+$("twbZoom").addEventListener("input", e => {
+  twbState.zoom = parseFloat(e.target.value) || 1;
+  drawTwibbon();
+});
+$("twbReset").addEventListener("click", () => {
+  twbState.zoom = 1; twbState.x = 0; twbState.y = 0;
+  $("twbZoom").value = "1";
+  drawTwibbon();
+});
+$("twbName").addEventListener("input", drawTwibbon);
+
+const getCanvasPos = e => {
+  const rect = twbCanvas.getBoundingClientRect();
+  const scale = twbCanvas.width / rect.width;
+  return { x: (e.clientX - rect.left) * scale, y: (e.clientY - rect.top) * scale };
+};
+twbCanvas.addEventListener("pointerdown", e => {
+  if (!twbState.img) return;
+  twbState.dragging = true;
+  const p = getCanvasPos(e);
+  twbState.lastX = p.x; twbState.lastY = p.y;
+  if (twbCanvas.setPointerCapture) twbCanvas.setPointerCapture(e.pointerId);
+});
+twbCanvas.addEventListener("pointermove", e => {
+  if (!twbState.dragging || !twbState.img) return;
+  const p = getCanvasPos(e);
+  twbState.x += p.x - twbState.lastX;
+  twbState.y += p.y - twbState.lastY;
+  twbState.lastX = p.x; twbState.lastY = p.y;
+  drawTwibbon();
+});
+const endDrag = () => { twbState.dragging = false; };
+twbCanvas.addEventListener("pointerup", endDrag);
+twbCanvas.addEventListener("pointercancel", endDrag);
+
+function getTwibbonBlob() {
+  drawTwibbon();
+  try {
+    return dataUrlToBlobSync(twbCanvas.toDataURL("image/png"));
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+$("twbDownload").addEventListener("click", () => {
+  const blob = getTwibbonBlob();
+  if (!blob) return toast("Gagal membuat twibbon");
+  downloadBlob(blob, "Twibbon_Isra_Miraj_1448H_Al_Falah.png");
+  toast("Twibbon PNG berhasil diunduh");
+});
+
+$("twbShare").addEventListener("click", async () => {
+  const blob = getTwibbonBlob();
+  if (!blob) return toast("Gagal membuat twibbon");
+  const file = new File([blob], "Twibbon_Isra_Miraj_1448H_Al_Falah.png", { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "Twibbon Isra Mi'raj 1448 H — Masjid Jami' Al-Falah",
+        text: TW_CAPTION
+      });
+      return;
+    }
+    downloadBlob(blob, file.name);
+    window.open("https://wa.me/?text=" + encodeURIComponent(TW_CAPTION), "_blank", "noopener");
+    toast("Twibbon diunduh & WhatsApp dibuka");
+  } catch (e) {
+    if (e && e.name !== "AbortError") toast("Gagal membagikan twibbon");
+  }
+});
+
+// Render Twibbon immediately & redraw after web fonts load
+drawTwibbon();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(drawTwibbon);
+}
+
 </script>
 </body>
 </html>
