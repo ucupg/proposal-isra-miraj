@@ -1328,6 +1328,13 @@ $("invShare").onclick = () => {
   const pdfFile = cachedInvPdf;
   const pngFile = cachedInvPng;
 
+  // Cadangan otomatis ke clipboard (tanpa await agar tidak memblokir navigator.share)
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  } catch (e) {}
+
   const fallbackDownloadAndWa = fileToSave => {
     if (fileToSave) downloadBlob(fileToSave, fileToSave.name);
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
@@ -1339,23 +1346,23 @@ $("invShare").onclick = () => {
     return;
   }
 
-  // Panggil navigator.share LANGSUNG sinkron (tanpa await sebelumnya) agar tidak diblokir HP/Safari
+  // Utamakan PNG saat share ke WA agar teks caption tidak terhapus oleh WhatsApp (PDF sering membuang caption di WA Android)
   if (navigator.share) {
-    if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-      navigator.share({ files: [pdfFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+    if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+      navigator.share({ files: [pngFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
         .catch(err => {
           if (err && err.name === "AbortError") return;
-          if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
-            navigator.share({ files: [pngFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+          if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+            navigator.share({ files: [pdfFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
               .catch(e2 => { if (!e2 || e2.name !== "AbortError") fallbackDownloadAndWa(pdfFile || pngFile); });
           } else {
-            fallbackDownloadAndWa(pdfFile || pngFile);
+            fallbackDownloadAndWa(pngFile || pdfFile);
           }
         });
       return;
     }
-    if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
-      navigator.share({ files: [pngFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
+    if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+      navigator.share({ files: [pdfFile], title: "Undangan Tabligh Akbar Isra Mi'raj 1448 H", text })
         .catch(err => { if (!err || err.name !== "AbortError") fallbackDownloadAndWa(pdfFile || pngFile); });
       return;
     }
