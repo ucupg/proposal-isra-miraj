@@ -277,6 +277,15 @@ html,body{overflow-x:clip;width:100%}
   .motion .rv{opacity:1;transform:none}
   tr,figure,.rek,.sign-col{break-inside:avoid}
 }
+
+#invPrintSheet{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{margin:0;padding:0;background:#fff!important}
+  body>*:not(#invPrintSheet){display:none!important}
+  #invPrintSheet{display:flex!important;align-items:center;justify-content:center;width:210mm;height:297mm;margin:0;padding:0;background:#fff}
+  #invPrintSheet img{display:block;width:210mm;height:297mm;object-fit:contain}
+}
 </style>
 </head>
 <body>
@@ -710,8 +719,8 @@ html,body{overflow-x:clip;width:100%}
   </div>
   <div class="btns">
     <button type="button" class="btn" id="invPdf">Unduh PDF Resmi</button>
+    <button type="button" class="btn alt" id="invPrint">Cetak / Print</button>
     <button type="button" class="btn alt" id="invShare">Bagikan File</button>
-    
   </div>
   <div class="inv-preview-wrap">
     <img id="invPreview" alt="Pratinjau surat undangan resmi">
@@ -1294,6 +1303,26 @@ $("invPdf").onclick = async () => {
   } catch (e) { console.error(e); toast("Gagal membuat PDF undangan"); }
 };
 
+$("invPrint").onclick = async () => {
+  try {
+    if (!invCanvas) await refreshInvPreview();
+    const src = $("invPreview").src || (invCanvas ? invCanvas.toDataURL("image/png") : "");
+    if (!src) return toast("Undangan belum siap dicetak");
+    const img = $("invPrintImg");
+    if (img.src !== src) {
+      await new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = src;
+      });
+    }
+    window.print();
+  } catch (e) {
+    console.error(e);
+    toast("Gagal membuka tampilan cetak");
+  }
+};
+
 $("invShare").onclick = () => {
   const text = getInvCaption();
   const pdfFile = cachedInvPdf;
@@ -1828,5 +1857,6 @@ if (document.fonts && document.fonts.ready) {
 }
 
 </script>
+<div id="invPrintSheet" aria-hidden="true"><img id="invPrintImg" alt=""></div>
 </body>
 </html>
